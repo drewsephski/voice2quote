@@ -5,7 +5,7 @@ import { MAX_LINE_ITEMS } from "@/lib/quote-schema"
 import { roundMoney } from "@/lib/quote-math"
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-const MODEL = "google/gemini-2.5-flash"
+const MODEL = "xiaomi/mimo-v2.6-flash"
 
 // Strict JSON Schema from SPEC.md, sent as the structured-output contract.
 const QUOTE_JSON_SCHEMA = {

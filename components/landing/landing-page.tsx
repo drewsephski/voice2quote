@@ -2,14 +2,23 @@ import Link from "next/link"
 import { Check } from "lucide-react"
 import { cn } from "cn"
 
+import type { CSSProperties } from "react"
+
 import { DemoLink } from "@/components/landing/demo-link"
+import { HowItWorks } from "@/components/landing/how-it-works"
 import { InteractiveDemo } from "@/components/landing/interactive-demo"
 import { buttonVariants } from "@/components/ui/button"
 import { Brand } from "@/components/workspace/brand"
 
 // Hi-vis yellow: reserved for the main action on each screen.
 const hivisButton =
-  "h-14 rounded-xl bg-(--hivis) px-7 text-base font-bold text-(--ink) hover:bg-(--hivis)/85 focus-visible:ring-(--ink)/30"
+  "lift h-14 rounded-xl bg-(--hivis) px-7 text-base font-bold text-(--ink) hover:bg-(--hivis)/85 focus-visible:ring-(--ink)/30"
+
+// Each piece of the hero carries its entrance delay.
+const enter = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
+
+// Manual breaks keep the three lines close in length on wide screens.
+const HEADLINE = ["Turn a 10-second", "voice note into a signed", "quote and paid deposit."]
 
 export function LandingPage() {
   return (
@@ -55,24 +64,39 @@ function SiteHeader() {
 
 function Hero() {
   return (
-    <section>
-      <div className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:pt-28">
-        <h1 className="display max-w-[14ch] text-[2.6rem] text-balance sm:text-7xl lg:text-[5.75rem]">
-          Turn a 10-second voice note into a signed quote and paid deposit.
+    <section className="relative isolate overflow-hidden">
+      <span className="blueprint" aria-hidden="true" />
+      <div className="mx-auto flex max-w-4xl flex-col items-center px-5 pt-14 pb-20 text-center sm:px-8 sm:pt-24 sm:pb-28 lg:pt-32">
+        {/* Widest line is ~14em at wdth 125, so 6.8vw keeps all three lines on one row each from sm up. */}
+        <h1 className="display w-max max-w-[calc(100vw-2.5rem)] text-[clamp(2.6rem,calc(6.8vw-0.25rem),7rem)] text-balance sm:max-w-[calc(100vw-4rem)]">
+          {HEADLINE.map((line, i) => (
+            <span key={line} className="hero-in block" style={enter(i * 80)}>
+              {line}
+            </span>
+          ))}
         </h1>
-        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-(--steel) sm:mt-8 sm:text-xl">
+        <p
+          className="hero-in mt-7 max-w-xl text-lg leading-relaxed text-pretty text-(--steel) sm:mt-9 sm:text-xl"
+          style={enter(360)}
+        >
           Built for solo tradespeople. Speak the job from your truck, text a clean estimate link in one tap, and
           get paid before you roll out.
         </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <div
+          className="hero-in mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-6"
+          style={enter(520)}
+        >
           <Link href="/login" className={cn(buttonVariants(), hivisButton, "w-full sm:w-auto")}>
             Start Free — 3 Quotes/Mo
           </Link>
-          <DemoLink className="inline-flex min-h-14 items-center justify-center rounded-xl border-2 border-(--ink) px-7 text-base font-bold sm:border-0 sm:px-1 sm:underline sm:decoration-2 sm:underline-offset-[6px] sm:hover:decoration-(--hivis)">
+          <DemoLink className="lift inline-flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-(--ink) px-7 text-base font-bold sm:w-auto">
             Try Interactive Demo
           </DemoLink>
         </div>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-(--steel)">
+        <ul
+          className="hero-in mt-9 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-(--steel)"
+          style={enter(620)}
+        >
           {["No credit card required", "Works on iPhone & Android", "Setup in 2 minutes"].map((item) => (
             <li key={item} className="flex items-center gap-2">
               <Check className="size-4 text-(--ink)" strokeWidth={2.5} aria-hidden="true" />
@@ -87,7 +111,12 @@ function Hero() {
 
 function DemoSection() {
   return (
-    <section id="demo" aria-labelledby="demo-title" className="on-ink scroll-mt-14 bg-(--ink) text-(--paper)">
+    <section
+      id="demo"
+      aria-labelledby="demo-title"
+      className="on-ink relative isolate scroll-mt-14 overflow-hidden bg-(--ink) text-(--paper)"
+    >
+      <span className="blueprint" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <InteractiveDemo
           intro={
@@ -101,46 +130,6 @@ function DemoSection() {
             </div>
           }
         />
-      </div>
-    </section>
-  )
-}
-
-// A real sequence, keyed to elapsed time rather than step numbers.
-const TIMELINE = [
-  {
-    time: "0:00",
-    title: "Speak the job",
-    body: "Talk for about ten seconds: who it’s for, the work, parts, prices. You get an itemized estimate with tax and deposit worked out.",
-  },
-  {
-    time: "0:30",
-    title: "Text the link",
-    body: "One tap opens your own texting app with the link filled in. Your client doesn’t download an app.",
-  },
-  {
-    time: "Same day",
-    title: "Collect signature + deposit",
-    body: "They sign with a finger and pay with Apple Pay, Google Pay, or card. The deposit lands in your bank.",
-  },
-]
-
-function HowItWorks() {
-  return (
-    <section aria-labelledby="how-title">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
-        <h2 id="how-title" className="display max-w-[16ch] text-[2rem] text-balance sm:text-5xl">
-          From the driver’s seat to a booked job.
-        </h2>
-        <ol className="mt-12 grid gap-10 sm:mt-16 md:grid-cols-3 md:gap-8">
-          {TIMELINE.map((step) => (
-            <li key={step.title} className="border-t-2 border-(--ink) pt-5">
-              <p className="wide text-sm font-bold tabular-nums text-(--steel)">{step.time}</p>
-              <h3 className="mt-3 text-2xl font-bold tracking-tight">{step.title}</h3>
-              <p className="mt-3 max-w-[38ch] leading-relaxed text-(--steel)">{step.body}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )
@@ -169,20 +158,22 @@ function WhySwitch() {
           </div>
 
           <div>
-            <div className="grid grid-cols-2 gap-4 border-b-2 border-(--ink) pb-3 text-sm font-bold sm:grid-cols-[9rem_1fr_1fr]">
+            <div className="grid grid-cols-2 gap-x-4 text-sm font-bold sm:grid-cols-[9rem_1fr_1fr]">
               <span className="hidden sm:block" />
-              <span>Voice-to-Quote</span>
-              <span className="text-(--steel)">Field-service suites</span>
+              <span className="border-t-4 border-(--hivis) pt-3 pb-3">Voice-to-Quote</span>
+              <span className="border-t-4 border-transparent pt-3 pb-3 opacity-50">
+                Field-service suites
+              </span>
             </div>
-            <dl>
+            <dl className="border-t-2 border-(--ink)">
               {COMPARISON.map((row) => (
                 <div
                   key={row.label}
                   className="grid grid-cols-2 gap-x-4 gap-y-1.5 border-b border-(--line) py-4 sm:grid-cols-[9rem_1fr_1fr] sm:py-5"
                 >
                   <dt className="col-span-2 text-sm text-(--steel) sm:col-span-1">{row.label}</dt>
-                  <dd className="font-semibold">{row.us}</dd>
-                  <dd className="text-(--steel)">{row.them}</dd>
+                  <dd className="font-bold">{row.us}</dd>
+                  <dd className="opacity-50">{row.them}</dd>
                 </div>
               ))}
             </dl>
@@ -257,7 +248,7 @@ function Pricing() {
                 href="/login"
                 className={cn(
                   buttonVariants(),
-                  "mt-9 h-auto min-h-14 w-full rounded-xl py-3 text-base font-bold whitespace-normal",
+                  "lift mt-9 h-auto min-h-14 w-full rounded-xl py-3 text-base font-bold whitespace-normal",
                   plan.pro && hivisButton
                 )}
               >
