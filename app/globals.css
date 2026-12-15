@@ -448,33 +448,10 @@
     --faq-bleed: calc((100% - 100vw) / 2);
 }
 
-.faq-head {
-    container-type: inline-size;
-}
-
-/*
- * "ANSWERS." measures 6.86em at wdth 125 / wght 900 with this tracking.
- * At line-height 0.84 Archivo's baseline sits 0.086em above the bottom of
- * each line box, so settled capitals stand whole inside the slit.
- */
 .faq-title {
-    font-size: min(14.2cqi, 13rem);
-    font-variation-settings: "wdth" 125;
-    font-weight: 900;
-    line-height: 0.84;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
-}
-
-.faq-line {
-    display: block;
     overflow: hidden;
-    padding-top: 0.06em;
-    margin-top: -0.06em;
-}
-
-.faq-ch {
-    display: inline-block;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
 }
 
 .faq-list {
@@ -676,11 +653,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .faq-ch {
-        transition: transform 820ms var(--faq-ease-out) min(calc(var(--i) * 26ms), 420ms);
+    .faq-title > span {
+        transition: transform 700ms var(--faq-ease-out);
     }
-    .faq[data-intro="pending"] .faq-ch {
-        transform: translateY(104%);
+    .faq[data-intro="pending"] .faq-title > span {
+        transform: translateY(115%);
         transition: none;
     }
     @media (hover: hover) and (pointer: fine) {

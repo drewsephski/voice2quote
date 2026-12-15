@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 
 import { DemoLink } from "@/components/landing/demo-link"
 
@@ -55,9 +55,6 @@ const ITEMS: Item[] = [
   },
 ]
 
-const HEADLINE = ["Straight", "answers."]
-// Stagger index of each line's first letter, so the rise runs across both lines.
-const LINE_START = HEADLINE.map((_, l) => HEADLINE.slice(0, l).join("").length)
 // Matches --faq-flood-out in globals.css: how long a closing row keeps its ink.
 const CLOSE_MS = 300
 
@@ -116,21 +113,10 @@ export function Faq() {
   return (
     <section ref={sectionRef} id="faq" aria-labelledby="faq-title" className="faq scroll-mt-14 overflow-x-clip border-y border-(--line) bg-white">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
-        <div className="faq-head">
-          <h2 id="faq-title" className="faq-title">
-            <span className="sr-only">{HEADLINE.join(" ")}</span>
-            {HEADLINE.map((line, l) => (
-              <span key={line} className="faq-line" aria-hidden="true">
-                {Array.from(line).map((ch, i) => (
-                  <span key={i} className="faq-ch" style={{ "--i": LINE_START[l] + i } as CSSProperties}>
-                    {ch}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </h2>
-        </div>
-        <p className="mt-8 max-w-[38ch] text-lg leading-relaxed text-pretty text-(--steel) sm:mt-12 sm:text-xl">
+        <h2 id="faq-title" className="faq-title display text-[2rem] text-balance sm:text-5xl">
+          <span className="block">Straight answers.</span>
+        </h2>
+        <p className="mt-5 max-w-[38ch] text-lg leading-relaxed text-pretty text-(--steel)">
           What solo pros ask before they send their first quote.
         </p>
 

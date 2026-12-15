@@ -49,10 +49,7 @@ export function FinalCta() {
             aria-hidden="true"
           />
 
-          <p className="reveal font-mono text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase" style={delay(0)}>
-            Start today
-          </p>
-          <h2 id="cta-title" className="display mx-auto mt-5 max-w-[16ch] text-[2.4rem] text-balance sm:text-6xl">
+          <h2 id="cta-title" className="display mx-auto max-w-[16ch] text-[2.4rem] text-balance sm:text-6xl">
             {WORDS.map((word, i) => (
               <span key={i}>
                 <span className="cta-word" style={{ "--i": i } as CSSProperties}>

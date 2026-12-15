@@ -60,12 +60,12 @@ function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <span className="blueprint" aria-hidden="true" />
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-5 pt-14 text-center sm:px-8 sm:pt-20 lg:pt-24">
-        {/* Widest line is ~14em at wdth 125, so 6.8vw keeps all three lines on one row each from sm up. */}
-        <h1 className="display w-max max-w-[calc(100vw-2.5rem)] text-[clamp(2.6rem,calc(6.8vw-0.25rem),7rem)] text-balance sm:max-w-[calc(100vw-4rem)]">
+      <div className="@container mx-auto flex max-w-6xl flex-col items-center px-5 pt-14 text-center sm:px-8 sm:pt-20 lg:pt-24">
+        <h1 className="display w-full text-[clamp(2.25rem,7cqi,4.75rem)] text-balance">
           {HEADLINE.map((line, i) => (
-            <span key={line} className="hero-in block" style={enter(i * 80)}>
+            <span key={line} className="hero-in sm:block" style={enter(i * 80)}>
               {line}
+              {i < HEADLINE.length - 1 ? " " : null}
             </span>
           ))}
         </h1>
@@ -128,19 +128,18 @@ const COMPARISON: { label: string; us: string; them: string }[] = [
   { label: "Your client", us: "Opens a text link. Nothing to install.", them: "Portals, logins, PDF attachments" },
 ]
 
-// Small mono label above section headings and list rows.
+// Mono labels for cards, comparison rows, and footer navigation.
 const kicker = "font-mono text-xs font-medium tracking-[0.16em] uppercase"
 
 function WhySwitch() {
   return (
     <section aria-labelledby="why-title" className="border-y border-(--line) bg-white">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className={cn(kicker, "text-(--steel)")}>Why switch</p>
-          <h2 id="why-title" className="display mt-4 text-[2rem] text-balance sm:text-5xl">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
+        <div className="max-w-2xl">
+          <h2 id="why-title" className="display text-[2rem] text-balance sm:text-5xl">
             Skip the crew software.
           </h2>
-          <p className="mx-auto mt-5 max-w-[46ch] text-lg leading-relaxed text-pretty text-(--steel)">
+          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-pretty text-(--steel)">
             Field-service suites are built for dispatching teams. You need the quote out and the deposit in.
           </p>
         </div>
@@ -260,18 +259,17 @@ function Pricing() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="relative isolate scroll-mt-14 overflow-hidden">
       <span className="blueprint" aria-hidden="true" />
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className={cn(kicker, "text-(--steel)")}>Pricing</p>
-          <h2 id="pricing-title" className="display mt-4 text-[2rem] text-balance sm:text-5xl">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
+        <div className="max-w-2xl">
+          <h2 id="pricing-title" className="display text-[2rem] text-balance sm:text-5xl">
             Pay when it pays for itself.
           </h2>
-          <p className="mx-auto mt-5 max-w-[44ch] text-lg leading-relaxed text-pretty text-(--steel)">
+          <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-pretty text-(--steel)">
             Free covers your next few jobs. Pro is for when quoting is every week.
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:mt-16 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2">
           {PLANS.map((plan) => (
             <article
               key={plan.name}
@@ -337,7 +335,7 @@ function Pricing() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-sm text-(--steel)">No credit card to start. Cancel anytime.</p>
+        <p className="mt-8 text-sm text-(--steel)">No credit card to start. Cancel anytime.</p>
       </div>
     </section>
   )

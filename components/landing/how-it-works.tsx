@@ -1,10 +1,16 @@
 "use client"
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
-import { Check, Mic } from "lucide-react"
+import { Check, FileText, Mic } from "lucide-react"
 
 // A real sequence, keyed to elapsed time rather than step numbers.
-const TIMELINE: { time: string; title: string; body: string; visual: ReactNode }[] = [
+const TIMELINE: {
+  time: string
+  title: string
+  body: string
+  visual: ReactNode
+  showBlueprint?: boolean
+}[] = [
   {
     time: "0:00",
     title: "Speak the job",
@@ -16,6 +22,7 @@ const TIMELINE: { time: string; title: string; body: string; visual: ReactNode }
     title: "Text the link",
     body: "One tap opens your own texting app with the link filled in. Your client doesn’t download an app.",
     visual: <TextVisual />,
+    showBlueprint: false,
   },
   {
     time: "Same day",
@@ -39,7 +46,7 @@ export function HowItWorks() {
                 aria-hidden="true"
                 className="relative isolate mb-6 grid h-40 place-items-center overflow-hidden rounded-xl border border-(--line) bg-white"
               >
-                <span className="blueprint" />
+                {step.showBlueprint !== false && <span className="blueprint" />}
                 {step.visual}
               </div>
               <div className="border-t-2 border-(--ink) pt-5">
@@ -109,22 +116,23 @@ function VoiceVisual() {
 
 function TextVisual() {
   return (
-    <div className="flex w-full max-w-[17rem] flex-col items-end gap-1.5 px-5">
-      <p className="reveal rounded-2xl rounded-br-md bg-(--ink) px-3.5 py-2 text-sm text-white">
+    <div className="flex w-full max-w-[17rem] flex-col items-end gap-1.5 px-4 font-[system-ui]">
+      <p className="reveal rounded-[1.125rem] rounded-br-md bg-[#0088ff] px-3.5 py-2 text-sm leading-5 text-white contrast-more:bg-[#005ec4]">
         Hi Maria, here’s your estimate:
       </p>
       <div
-        className="reveal w-[85%] overflow-hidden rounded-2xl rounded-br-md bg-white ring-1 ring-(--line)"
+        className="reveal flex w-full max-w-[13.5rem] items-center gap-2 rounded-xl border border-(--line) bg-[#f7f8fa] px-2.5 py-2 text-left"
         style={delay(220)}
       >
-        <p className="border-l-4 border-(--hivis) px-3 py-2 text-left">
-          <span className="block text-sm leading-tight font-bold">Kitchen faucet replacement</span>
-          <span className="block text-xs text-(--steel) underline decoration-(--hivis) decoration-2 underline-offset-2">
-            Rivera Plumbing Co., $315.00
-          </span>
+        <span className="grid size-7 shrink-0 place-items-center rounded-md bg-[#e6f2ff] text-[#005ec4]">
+          <FileText className="size-4" />
+        </span>
+        <p className="min-w-0 text-xs leading-4 text-(--steel)">
+          <span className="block text-[0.8125rem] font-semibold text-(--ink)">Kitchen faucet replacement</span>
+          Rivera Plumbing Co. · <span className="whitespace-nowrap tabular-nums">$315.00</span>
         </p>
       </div>
-      <p className="reveal text-[0.7rem] font-medium text-(--steel)" style={delay(420)}>
+      <p className="reveal text-[0.6875rem] leading-4 font-medium text-(--steel)" style={delay(420)}>
         Delivered
       </p>
     </div>
@@ -148,7 +156,7 @@ function PaidVisual() {
       </svg>
       <span className="h-px w-full bg-(--line)" />
       <p
-        className="reveal mt-4 inline-flex items-center gap-2 rounded-full bg-(--paid)/10 px-3 py-1.5 text-sm font-bold text-(--paid) tabular-nums"
+        className="reveal mt-4 inline-flex items-center gap-2 rounded-full bg-(--ink)/8 px-3 py-1.5 text-sm font-bold text-(--ink) tabular-nums"
         style={delay(1100)}
       >
         <Check className="size-4" strokeWidth={3} />
