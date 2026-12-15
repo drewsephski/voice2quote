@@ -22,7 +22,7 @@ type Draft = {
 }
 
 type Props = {
-  quoteId: string; initialStatus: Status; createdAt: string
+  quoteId: string; initialStatus: Status; signed: boolean; createdAt: string
   businessName: string; publicUrl: string; initial: Draft
 }
 
@@ -36,7 +36,7 @@ const toPayload = ({ items, ...rest }: Draft) => ({
 })
 const newItem = (): Item => ({ key: crypto.randomUUID(), description: "", quantity: "1", unit_price: "" })
 
-export function QuoteEditor({ quoteId, initialStatus, createdAt, businessName, publicUrl, initial }: Props) {
+export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, businessName, publicUrl, initial }: Props) {
   const router = useRouter()
   const [draft, setDraft] = useState<Draft>(() => initial.items.length ? initial : { ...initial, items: [newItem()] })
   const [saved, setSaved] = useState(() => JSON.stringify(toPayload(initial)))
@@ -44,7 +44,7 @@ export function QuoteEditor({ quoteId, initialStatus, createdAt, businessName, p
   const [showIssues, setShowIssues] = useState(false)
   const [pending, startTransition] = useTransition()
 
-  const locked = status === "approved" || status === "paid"
+  const locked = signed || status === "approved" || status === "paid"
   const dirty = !locked && JSON.stringify(toPayload(draft)) !== saved
   const issues = useMemo(() => {
     const result = quoteFormSchema.safeParse(toPayload(draft))
@@ -128,7 +128,9 @@ export function QuoteEditor({ quoteId, initialStatus, createdAt, businessName, p
     </div>
     <p className="mt-1 text-sm text-muted-foreground">Created {formatShortDate(createdAt)}</p>
     {locked && <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-sm">
-      This quote has been {status}, so it can’t be edited.
+      {status === "approved" || status === "paid"
+        ? `This quote has been ${status}, so it can’t be edited.`
+        : "Your client signed this quote and hasn’t paid the deposit yet, so it can’t be edited."}
     </p>}
 
     <fieldset disabled={locked || pending} className="mt-6 grid gap-8 pb-44">

@@ -4,10 +4,11 @@ import { Button } from "@/components/ui/button"
 import { requireContractor } from "@/lib/contractor"
 import { signOut } from "@/app/login/actions"
 import { SettingsForm } from "./settings-form"
+import { PaymentsSection } from "./payments-section"
 
 export const metadata = { title: "Settings · Voice-to-Quote" }
 
-export default async function Settings() {
+export default async function Settings({ searchParams }: PageProps<"/settings">) {
   const { email, profile } = await requireContractor()
   const isSetup = !profile
 
@@ -27,6 +28,9 @@ export default async function Settings() {
         default_tax_rate: String(profile?.default_tax_rate ?? 0),
         default_deposit_percent: String(profile?.default_deposit_percent ?? 25),
       }} />
+      {profile && <PaymentsSection
+        state={profile.stripe_onboarding_complete ? "connected" : profile.stripe_account_id ? "pending" : "none"}
+        notice={(await searchParams).stripe} />}
       <form action={signOut} className="mt-10 border-t pt-6">
         <p className="mb-3 text-sm text-muted-foreground">Signed in as {email}</p>
         <Button type="submit" variant="outline" className="h-11">Sign out</Button>

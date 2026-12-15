@@ -15,7 +15,7 @@ async function loadOwnQuote(quoteId: string) {
   const { data: auth } = await supabase.auth.getClaims()
   if (!auth?.claims.sub) return { supabase, quote: null, error: "Your session expired. Sign in again." }
   // RLS limits this to the signed-in contractor's own quotes.
-  const { data: quote, error } = await supabase.from("quotes").select("id,status").eq("id", quoteId).maybeSingle()
+  const { data: quote, error } = await supabase.from("quotes").select("id,status,signed:client_signature_data").eq("id", quoteId).maybeSingle()
   if (error || !quote) return { supabase, quote: null, error: "We couldn’t find this quote." }
   return { supabase, quote, error: null }
 }
@@ -27,6 +27,8 @@ export async function saveQuote(quoteId: string, input: QuoteFormInput): Promise
   const { supabase, quote, error } = await loadOwnQuote(quoteId)
   if (!quote) return { ok: false, error: error! }
   if (LOCKED.has(quote.status)) return { ok: false, error: "This quote is already approved and can’t be edited." }
+  // The client signed these exact amounts, and a deposit checkout may be open.
+  if (quote.signed) return { ok: false, error: "The client has signed this quote, so it can’t be edited." }
 
   const { items, ...fields } = parsed.data
   const { data: previous, error: listError } = await supabase.from("quote_items").select("id").eq("quote_id", quoteId)

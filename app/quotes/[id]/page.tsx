@@ -16,7 +16,7 @@ export default async function QuotePage({ params }: PageProps<"/quotes/[id]">) {
   if (!profile) redirect("/settings")
 
   const { data: quote, error } = await supabase.from("quotes")
-    .select("id,public_slug,status,client_name,client_phone,job_title,job_summary,tax_rate,deposit_percent,created_at,quote_items(id,description,quantity,unit_price,sort_order)")
+    .select("id,public_slug,status,signed:client_signature_data,client_name,client_phone,job_title,job_summary,tax_rate,deposit_percent,created_at,quote_items(id,description,quantity,unit_price,sort_order)")
     .eq("id", id)
     .order("sort_order", { referencedTable: "quote_items" })
     .maybeSingle()
@@ -33,6 +33,7 @@ export default async function QuotePage({ params }: PageProps<"/quotes/[id]">) {
     <QuoteEditor
       quoteId={quote.id}
       initialStatus={quote.status}
+      signed={Boolean(quote.signed)}
       createdAt={quote.created_at}
       businessName={profile.business_name}
       publicUrl={new URL(`/q/${quote.public_slug}`, appUrl).href}

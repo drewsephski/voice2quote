@@ -12,7 +12,7 @@ export async function requireContractor() {
 
   const { sub: id, email } = data.claims
   const { data: profile, error: profileError } = await supabase.from("profiles")
-    .select("business_name,phone,email,logo_url,default_tax_rate,default_deposit_percent,plan_tier")
+    .select("business_name,phone,email,logo_url,default_tax_rate,default_deposit_percent,plan_tier,stripe_account_id,stripe_onboarding_complete")
     .eq("id", id).maybeSingle()
   if (profileError) throw new Error("Could not load your business profile.")
   return { supabase, id, email, profile }
