@@ -1,8 +1,8 @@
 import { z } from "zod"
 
-const percent = (label: string) => z.string().trim()
+const percent = (label: string, places: number) => z.string().trim()
   .min(1, `Enter a ${label}.`)
-  .regex(/^\d{1,3}(\.\d{1,2})?$/, `Use a number like 8.25 for the ${label}.`)
+  .regex(new RegExp(`^\\d{1,3}(\\.\\d{1,${places}})?$`), `Use a number like 8.25 for the ${label}.`)
   .transform(Number)
   .refine((n) => n >= 0 && n <= 100, `The ${label} must be between 0 and 100.`)
 
@@ -12,8 +12,8 @@ export const profileSchema = z.object({
     .regex(/^[0-9+().\-\s]{7,25}$/, "Enter a phone number clients can call or text.")
     .refine((v) => v.replace(/\D/g, "").length >= 7, "Enter a phone number clients can call or text."),
   email: z.email("Enter a valid email address.").trim().max(254),
-  default_tax_rate: percent("tax rate"),
-  default_deposit_percent: percent("deposit percentage"),
+  default_tax_rate: percent("tax rate", 3),
+  default_deposit_percent: percent("deposit percentage", 2),
 })
 
 export type ProfileField = keyof z.input<typeof profileSchema> | "logo"

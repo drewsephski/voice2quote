@@ -3,9 +3,9 @@ import { redirect } from "next/navigation"
 import { ChevronRight } from "lucide-react"
 import { WorkspaceHeader } from "@/components/workspace/header"
 import { StatusBadge } from "@/components/workspace/status-badge"
-import { requireContractor } from "@/lib/contractor"
+import { getQuota, requireContractor } from "@/lib/contractor"
 import { formatMoney, formatShortDate } from "@/lib/format"
-import { FREE_MONTHLY_QUOTES, currentMonthStartUtc, nextMonthStartUtc } from "@/lib/plan"
+import { FREE_MONTHLY_QUOTES, nextMonthStartUtc } from "@/lib/plan"
 import { NewQuoteButton } from "./new-quote-button"
 
 export const metadata = { title: "Quotes · Voice-to-Quote" }
@@ -24,15 +24,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
     .eq("user_id", id).order("created_at", { ascending: false }).limit(100)
   if (filter !== "all") quotesQuery = quotesQuery.eq("status", filter)
 
-  const [quotes, usage] = await Promise.all([
-    quotesQuery,
-    supabase.from("monthly_quote_usage").select("quotes_created")
-      .eq("user_id", id).eq("month_start", currentMonthStartUtc()).maybeSingle(),
-  ])
-  if (quotes.error || usage.error) throw new Error("Could not load your quotes.")
-
-  const isFree = profile.plan_tier === "free"
-  const used = usage.data?.quotes_created ?? 0
+  const [quotes, quota] = await Promise.all([quotesQuery, getQuota(supabase, id, profile.plan_tier)])
+  if (quotes.error) throw new Error("Could not load your quotes.")
   const resetsOn = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" }).format(nextMonthStartUtc())
 
   return <>
@@ -40,8 +33,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
     <main className="mx-auto max-w-4xl px-4 pt-6 pb-32 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">Quotes</h1>
-        {isFree && <p className="text-sm text-muted-foreground">
-          <strong className="font-semibold text-foreground">{Math.min(used, FREE_MONTHLY_QUOTES)} of {FREE_MONTHLY_QUOTES}</strong> free quotes used this month
+        {quota.limited && <p className="text-sm text-muted-foreground">
+          <strong className="font-semibold text-foreground">{Math.min(quota.used, FREE_MONTHLY_QUOTES)} of {FREE_MONTHLY_QUOTES}</strong> free quotes used this month
         </p>}
       </div>
 
@@ -81,7 +74,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
     </main>
     <div className="pointer-events-none fixed inset-x-0 bottom-0 flex justify-center px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div className="pointer-events-auto">
-        <NewQuoteButton limitReached={isFree && used >= FREE_MONTHLY_QUOTES} limit={FREE_MONTHLY_QUOTES} resetsOn={resetsOn} />
+        <NewQuoteButton limitReached={quota.reached} limit={FREE_MONTHLY_QUOTES} resetsOn={resetsOn} />
       </div>
     </div>
   </>
