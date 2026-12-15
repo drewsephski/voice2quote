@@ -127,3 +127,94 @@
     @apply font-sans;
     }
 }
+/* Landing page: fixed workwear palette regardless of app theme. */
+.landing {
+    --paper: #f4f5f1;
+    --ink: #13233a;
+    --hivis: #ffd23f;
+    --line: #d8dbd2;
+    --steel: #5a6676;
+    --paid: #1e8e4e;
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: #ffffff;
+    --card-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --secondary: #e9ebe4;
+    --secondary-foreground: var(--ink);
+    --muted: #e9ebe4;
+    --muted-foreground: var(--steel);
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--ink);
+
+    color-scheme: light;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+.landing .display {
+    font-variation-settings: "wdth" 112;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+}
+
+@media (min-width: 640px) {
+    .landing .display {
+        font-variation-settings: "wdth" 125;
+    }
+}
+
+.landing .wide {
+    font-variation-settings: "wdth" 118;
+}
+
+.landing .on-ink {
+    --background: var(--ink);
+    --foreground: var(--paper);
+    --border: rgb(255 255 255 / 0.14);
+    --muted-foreground: #a9b3c1;
+    --ring: var(--hivis);
+}
+
+.landing .on-paper {
+    --background: #ffffff;
+    --foreground: var(--ink);
+    --border: var(--line);
+    --muted: #eef0ea;
+    --muted-foreground: var(--steel);
+    --ring: var(--ink);
+    color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .landing .wave-bar {
+        animation: wave 0.9s ease-in-out infinite;
+        transform-origin: center;
+    }
+    .landing .stamp-in {
+        animation: stamp 0.32s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    }
+    .landing .ticket-in {
+        animation: ticket 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+@keyframes wave {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+}
+
+@keyframes stamp {
+    from { opacity: 0; transform: rotate(-9deg) scale(1.6); }
+    to { opacity: 1; transform: rotate(-9deg) scale(1); }
+}
+
+@keyframes ticket {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { ChevronRight } from "lucide-react"
+import { SlidingNav } from "@/components/ui/sliding-nav"
 import { WorkspaceHeader } from "@/components/workspace/header"
 import { StatusBadge } from "@/components/workspace/status-badge"
 import { getQuota, requireContractor } from "@/lib/contractor"
@@ -38,16 +39,16 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
         </p>}
       </div>
 
-      <nav aria-label="Filter quotes by status" className="-mx-4 mt-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <ul className="flex gap-2">
-          {FILTERS.map((f) => <li key={f}>
-            <Link href={f === "all" ? "/dashboard" : `/dashboard?status=${f}`} aria-current={f === filter ? "page" : undefined}
-              className="grid min-h-11 place-items-center rounded-full border px-4 text-sm font-medium capitalize whitespace-nowrap hover:bg-muted aria-[current=page]:border-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background">
-              {f}
-            </Link>
-          </li>)}
-        </ul>
-      </nav>
+      <div className="-mx-4 mt-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <SlidingNav
+          label="Filter quotes by status"
+          current={filter}
+          items={FILTERS.map((f) => ({ key: f, href: f === "all" ? "/dashboard" : `/dashboard?status=${f}`, label: f }))}
+          className="w-max gap-2"
+          itemClassName="grid min-h-11 place-items-center rounded-full border px-4 text-sm font-medium capitalize whitespace-nowrap hover:bg-muted data-active:border-transparent data-active:text-background data-active:hover:bg-transparent"
+          indicatorClassName="rounded-full bg-foreground"
+        />
+      </div>
 
       {quotes.data.length === 0
         ? <div className="mt-10 rounded-2xl border border-dashed px-6 py-14 text-center">
