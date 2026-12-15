@@ -174,22 +174,6 @@ export type Database = {
           },
         ]
       }
-      todos: {
-        Row: {
-          id: string
-          title: string
-        }
-        ComputedFields: never
-        Insert: {
-          id?: string
-          title: string
-        }
-        Update: {
-          id?: string
-          title?: string
-        }
-        Relationships: []
-      }
     }
     Views: {
       [_ in never]: never
