@@ -146,6 +146,13 @@
     }
 }
 
+/* In-page links glide; layout.tsx sets data-scroll-behavior so page-to-page navigation still jumps. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 /* Headlines use Archivo's width axis: wide and heavy, like lettering on tools. */
 .display {
     font-variation-settings: "wdth" 112;
@@ -357,6 +364,416 @@
     }
 }
 
+}
+
+/* ------------------------------------------------------------------------
+ * Hero scanner: voice notes ride a belt across a hi-vis scan line and come
+ * out as quotes. Sizes live here so the server-rendered still frame and the
+ * script agree on where the belt sits.
+ * ---------------------------------------------------------------------- */
+.scanner {
+    --card-w: 15rem;
+    --card-h: 13.5rem;
+    --gap: 1rem;
+    --pitch: calc(var(--card-w) + var(--gap));
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+@media (min-width: 640px) {
+    .scanner {
+        --card-w: 18.75rem;
+        --card-h: 15.75rem;
+        --gap: 1.5rem;
+    }
+}
+
+.scanner-belt {
+    position: absolute;
+    top: 2.75rem;
+    left: 50%;
+    display: flex;
+    gap: var(--gap);
+    /* Still frame: belt card 4 is 65% through the line (STILL_* in quote-scanner.tsx). */
+    transform: translateX(calc(-4 * var(--pitch) - 0.35 * var(--card-w)));
+    will-change: transform;
+}
+
+.scanner-card {
+    flex: none;
+    width: var(--card-w);
+    height: var(--card-h);
+}
+
+.scan-line {
+    background: var(--hivis);
+    box-shadow:
+        0 0 0 1px rgb(19 35 58 / 0.18),
+        0 0 14px 2px rgb(255 210 63 / 0.85),
+        0 0 44px 10px rgb(255 210 63 / 0.35);
+}
+
+/*
+ * Footer wordmark: the name set full-width, solid ink masked to fade into the page, cropped
+ * at the bottom edge. "Voice-to-Quote" measures 8.94em at wdth 125 / wght 800
+ * with -0.04em tracking, so dividing the usable width by 9 fills it edge to edge.
+ */
+.footer-wordmark {
+    font-size: min(calc((100vw - 2rem) / 9), 15rem);
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    white-space: nowrap;
+    text-align: center;
+    margin-bottom: -0.14em;
+    color: var(--ink);
+    opacity: 0.9;
+    mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.04) 92%);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------
+ * FAQ (adapted from 21st "Slit Type FAQ"). The headline rises up through a
+ * hard slit along its baseline as the section scrolls in; opening a question floods its row with ink from
+ * the left, full-bleed, and a paper-coloured copy of the question is clipped
+ * in step so the text flips exactly where the edge passes.
+ * ---------------------------------------------------------------------- */
+.faq {
+    --faq-flood-in: 400ms;
+    --faq-flood-out: 280ms;
+    --faq-ease-flood: cubic-bezier(0.76, 0, 0.24, 1);
+    --faq-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Pushes the flood from the content column out to the viewport edges. */
+    --faq-bleed: calc((100% - 100vw) / 2);
+}
+
+.faq-head {
+    container-type: inline-size;
+}
+
+/*
+ * "ANSWERS." measures 6.86em at wdth 125 / wght 900 with this tracking.
+ * At line-height 0.84 Archivo's baseline sits 0.086em above the bottom of
+ * each line box, so settled capitals stand whole inside the slit.
+ */
+.faq-title {
+    font-size: min(14.2cqi, 13rem);
+    font-variation-settings: "wdth" 125;
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.faq-line {
+    display: block;
+    overflow: hidden;
+    padding-top: 0.06em;
+    margin-top: -0.06em;
+}
+
+.faq-ch {
+    display: inline-block;
+}
+
+.faq-list {
+    border-bottom: 1px solid var(--ink);
+}
+
+.faq-item {
+    position: relative;
+    border-top: 1px solid var(--ink);
+}
+
+.faq-fill {
+    position: absolute;
+    top: -1px;
+    bottom: 0;
+    left: var(--faq-bleed);
+    right: var(--faq-bleed);
+    background: var(--ink);
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+}
+
+.faq-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.faq-btn:focus-visible {
+    outline: none;
+}
+
+.faq-btn::after {
+    content: "";
+    position: absolute;
+    inset: 6px -0.75rem;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 2px var(--ink);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.faq-btn:focus-visible::after {
+    opacity: 1;
+}
+
+.faq-item[data-state="open"] .faq-btn::after {
+    box-shadow: inset 0 0 0 2px var(--paper);
+}
+
+.faq-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 4rem;
+    padding: clamp(1rem, 2.2vw, 1.625rem) 0;
+    font-size: clamp(1.25rem, 2.6vw, 2.125rem);
+    font-variation-settings: "wdth" 108;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.faq-row-inv {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--faq-bleed);
+    right: var(--faq-bleed);
+    padding-inline: calc(-1 * var(--faq-bleed));
+    color: var(--paper);
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+}
+
+.faq-item[data-state="open"] :is(.faq-fill, .faq-row-inv) {
+    clip-path: inset(0);
+}
+
+.faq-item[data-state="closing"] :is(.faq-fill, .faq-row-inv) {
+    clip-path: inset(0 0 0 100%);
+}
+
+.faq-label {
+    display: block;
+}
+
+.faq-cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(2.75rem, 4vw, 3.5rem);
+    height: clamp(2.75rem, 4vw, 3.5rem);
+}
+
+.faq-cell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    background: var(--ink);
+    clip-path: inset(0 100% 0 0);
+}
+
+.faq-row-inv .faq-cell::before {
+    display: none;
+}
+
+.faq-plus {
+    position: relative;
+    width: clamp(1.375rem, 2.2vw, 2rem);
+    height: clamp(1.375rem, 2.2vw, 2rem);
+}
+
+.faq-item[data-state="open"] .faq-plus {
+    transform: rotate(135deg);
+}
+
+.faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+}
+
+.faq-item[data-state="open"] .faq-panel {
+    grid-template-rows: 1fr;
+}
+
+.faq-panel-in {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.faq-item[data-state="closed"] .faq-panel-in {
+    visibility: hidden;
+}
+
+.faq-answer {
+    position: relative;
+    max-width: 58ch;
+    padding-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
+    color: var(--paper);
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+    .faq-answer {
+        margin-left: 40%;
+    }
+}
+
+/* Closing link: an outline pill that floods with ink on hover. */
+.faq-cta {
+    position: relative;
+    display: inline-flex;
+    min-height: 3.5rem;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.faq-cta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.75rem;
+}
+
+.faq-cta > span + span {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    color: var(--paper);
+    clip-path: inset(0 100% 0 0);
+}
+
+.faq-cta svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.faq-cta:is(:hover, :focus-visible) > span + span {
+    clip-path: inset(0);
+}
+
+.faq-cta:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .faq-ch {
+        transition: transform 820ms var(--faq-ease-out) min(calc(var(--i) * 26ms), 420ms);
+    }
+    .faq[data-intro="pending"] .faq-ch {
+        transform: translateY(104%);
+        transition: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .faq-label {
+            transition: transform 240ms var(--faq-ease-out);
+        }
+        .faq-btn:hover .faq-label {
+            transform: translateX(0.3em);
+        }
+        .faq-cell::before {
+            transition: clip-path 220ms var(--faq-ease-out);
+        }
+        .faq-item[data-state="closed"] .faq-btn:hover .faq-cell::before {
+            clip-path: inset(0);
+        }
+        .faq-item[data-state="closed"] .faq-btn:hover .faq-plus {
+            color: var(--paper);
+        }
+    }
+    .faq-item[data-state="open"] :is(.faq-fill, .faq-row-inv) {
+        transition: clip-path var(--faq-flood-in) var(--faq-ease-flood);
+    }
+    .faq-item[data-state="closing"] :is(.faq-fill, .faq-row-inv) {
+        transition: clip-path var(--faq-flood-out) var(--faq-ease-flood);
+    }
+    .faq-plus {
+        transition: transform 280ms var(--faq-ease-out), color 160ms ease;
+    }
+    .faq-item[data-state="open"] .faq-plus {
+        transition-duration: var(--faq-flood-in);
+    }
+    .faq-panel {
+        transition: grid-template-rows 240ms var(--faq-ease-out);
+    }
+    .faq-item[data-state="open"] .faq-panel {
+        transition-duration: 360ms;
+    }
+    .faq-cta > span + span {
+        transition: clip-path 360ms var(--faq-ease-flood);
+    }
+    .faq-cta svg {
+        transition: transform 360ms var(--faq-ease-out);
+    }
+    .faq-cta:is(:hover, :focus-visible) svg {
+        transform: translateX(4px);
+    }
+}
+
+/* ------------------------------------------------------------------------
+ * Final call to action (adapted from 21st "CTA Section"): a hi-vis light
+ * travels around the card's 1.5px frame, and the headline lands word by word.
+ * ---------------------------------------------------------------------- */
+.cta-beam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: max(200%, 40rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 250deg,
+        rgb(255 210 63 / 0.3) 290deg,
+        var(--hivis) 330deg,
+        transparent 360deg
+    );
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cta-beam {
+        animation: cta-beam 9s linear infinite;
+    }
+    [data-reveal] .cta-word {
+        display: inline-block;
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(30%);
+        transition:
+            opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms + 50ms),
+            filter 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms + 50ms),
+            transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms + 50ms);
+    }
+    [data-reveal][data-inview] .cta-word {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}
+
+@keyframes cta-beam {
+    to { rotate: 360deg; }
 }
 
 @keyframes hero-in {

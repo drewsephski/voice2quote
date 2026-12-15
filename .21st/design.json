@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "project": {
+    "name": "voice2quote",
+    "productType": "Mobile-first SaaS for solo tradespeople: speak a job, send a quote link by text, collect signature + deposit",
+    "stack": [
+      "nextjs",
+      "react",
+      "shadcn",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "app/globals.css"
+    ],
+    "components": [
+      "components/ui"
+    ],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--color-ink": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--color-paper": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--color-hivis": {
+        "value": "var(--hivis)",
+        "source": "app/globals.css"
+      },
+      "--color-steel": {
+        "value": "var(--steel)",
+        "source": "app/globals.css"
+      },
+      "--color-line": {
+        "value": "var(--line)",
+        "source": "app/globals.css"
+      },
+      "--color-paid": {
+        "value": "var(--paid)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-ring": {
+        "value": "var(--sidebar-ring)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-border": {
+        "value": "var(--sidebar-border)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-accent-foreground": {
+        "value": "var(--sidebar-accent-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-accent": {
+        "value": "var(--sidebar-accent)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-primary-foreground": {
+        "value": "var(--sidebar-primary-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-primary": {
+        "value": "var(--sidebar-primary)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar-foreground": {
+        "value": "var(--sidebar-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-sidebar": {
+        "value": "var(--sidebar)",
+        "source": "app/globals.css"
+      },
+      "--color-chart-5": {
+        "value": "var(--chart-5)",
+        "source": "app/globals.css"
+      },
+      "--color-chart-4": {
+        "value": "var(--chart-4)",
+        "source": "app/globals.css"
+      },
+      "--color-chart-3": {
+        "value": "var(--chart-3)",
+        "source": "app/globals.css"
+      },
+      "--color-chart-2": {
+        "value": "var(--chart-2)",
+        "source": "app/globals.css"
+      },
+      "--color-chart-1": {
+        "value": "var(--chart-1)",
+        "source": "app/globals.css"
+      },
+      "--color-ring": {
+        "value": "var(--ring)",
+        "source": "app/globals.css"
+      },
+      "--color-input": {
+        "value": "var(--input)",
+        "source": "app/globals.css"
+      },
+      "--color-border": {
+        "value": "var(--border)",
+        "source": "app/globals.css"
+      },
+      "--color-destructive": {
+        "value": "var(--destructive)",
+        "source": "app/globals.css"
+      },
+      "--color-accent-foreground": {
+        "value": "var(--accent-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-accent": {
+        "value": "var(--accent)",
+        "source": "app/globals.css"
+      },
+      "--color-muted-foreground": {
+        "value": "var(--muted-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-muted": {
+        "value": "var(--muted)",
+        "source": "app/globals.css"
+      },
+      "--color-secondary-foreground": {
+        "value": "var(--secondary-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-secondary": {
+        "value": "var(--secondary)",
+        "source": "app/globals.css"
+      },
+      "--color-primary-foreground": {
+        "value": "var(--primary-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-primary": {
+        "value": "var(--primary)",
+        "source": "app/globals.css"
+      },
+      "--color-popover-foreground": {
+        "value": "var(--popover-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-popover": {
+        "value": "var(--popover)",
+        "source": "app/globals.css"
+      },
+      "--color-card-foreground": {
+        "value": "var(--card-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-card": {
+        "value": "var(--card)",
+        "source": "app/globals.css"
+      },
+      "--color-foreground": {
+        "value": "var(--foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-background": {
+        "value": "var(--background)",
+        "source": "app/globals.css"
+      },
+      "--background": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--foreground": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--card-foreground": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--popover-foreground": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--primary": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--primary-foreground": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--secondary": {
+        "value": "#e9ebe4",
+        "source": "app/globals.css"
+      },
+      "--secondary-foreground": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--muted": {
+        "value": "#e9ebe4",
+        "source": "app/globals.css"
+      },
+      "--muted-foreground": {
+        "value": "var(--steel)",
+        "source": "app/globals.css"
+      },
+      "--accent": {
+        "value": "#1d3150",
+        "source": "app/globals.css"
+      },
+      "--accent-foreground": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--destructive": {
+        "value": "#f2766b",
+        "source": "app/globals.css"
+      },
+      "--border": {
+        "value": "var(--line)",
+        "source": "app/globals.css"
+      },
+      "--ring": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--chart-1": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--chart-2": {
+        "value": "var(--hivis)",
+        "source": "app/globals.css"
+      },
+      "--chart-3": {
+        "value": "var(--steel)",
+        "source": "app/globals.css"
+      },
+      "--chart-4": {
+        "value": "var(--paid)",
+        "source": "app/globals.css"
+      },
+      "--chart-5": {
+        "value": "var(--line)",
+        "source": "app/globals.css"
+      },
+      "--sidebar-foreground": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--sidebar-primary": {
+        "value": "var(--hivis)",
+        "source": "app/globals.css"
+      },
+      "--sidebar-primary-foreground": {
+        "value": "var(--ink)",
+        "source": "app/globals.css"
+      },
+      "--sidebar-accent": {
+        "value": "#1d3150",
+        "source": "app/globals.css"
+      },
+      "--sidebar-accent-foreground": {
+        "value": "var(--paper)",
+        "source": "app/globals.css"
+      },
+      "--sidebar-border": {
+        "value": "var(--line)",
+        "source": "app/globals.css"
+      },
+      "--sidebar-ring": {
+        "value": "var(--hivis)",
+        "source": "app/globals.css"
+      }
+    },
+    "typography": {
+      "--font-heading": {
+        "value": "var(--font-sans)",
+        "source": "app/globals.css"
+      },
+      "--font-sans": {
+        "value": "var(--font-sans)",
+        "source": "app/globals.css"
+      }
+    },
+    "spacing": {
+      "--gap": {
+        "value": "1.5rem",
+        "source": "app/globals.css"
+      }
+    },
+    "radius": {
+      "--radius-sm": {
+        "value": "calc(var(--radius) * 0.6)",
+        "source": "app/globals.css"
+      },
+      "--radius-md": {
+        "value": "calc(var(--radius) * 0.8)",
+        "source": "app/globals.css"
+      },
+      "--radius-lg": {
+        "value": "var(--radius)",
+        "source": "app/globals.css"
+      },
+      "--radius-xl": {
+        "value": "calc(var(--radius) * 1.4)",
+        "source": "app/globals.css"
+      },
+      "--radius-2xl": {
+        "value": "calc(var(--radius) * 1.8)",
+        "source": "app/globals.css"
+      },
+      "--radius-3xl": {
+        "value": "calc(var(--radius) * 2.2)",
+        "source": "app/globals.css"
+      },
+      "--radius-4xl": {
+        "value": "calc(var(--radius) * 2.6)",
+        "source": "app/globals.css"
+      },
+      "--radius": {
+        "value": "0.75rem",
+        "source": "app/globals.css"
+      }
+    },
+    "shadows": {},
+    "motion": {
+      "easing": {
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "source": "app/globals.css"
+      },
+      "reducedMotion": {
+        "value": "all motion gated on prefers-reduced-motion",
+        "source": "app/globals.css"
+      }
+    },
+    "density": "comfortable"
+  },
+  "components": {
+    "installed": [
+      "badge",
+      "button",
+      "card",
+      "dialog",
+      "input",
+      "microkit-sliding-content-tabs",
+      "sliding-indicator",
+      "sliding-nav",
+      "sonner",
+      "textarea"
+    ],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Workwear palette: paper #f4f5f1, ink navy #13233a, hi-vis yellow #ffd23f only for the main action and focal accents, green only for money received",
+      "Archivo variable with wdth axis for wide heavy .display headlines; Geist Mono for transcripts",
+      "Marketing page always light (.landing); blueprint grid + paper grain atmosphere",
+      "Mobile-first; 44px+ tap targets; respects prefers-reduced-motion",
+      "Primary CTA 'Start Free \u2014 3 Quotes/Mo' to /login; secondary goes to #demo"
+    ],
+    "avoid": [
+      "Purple/blue AI gradients",
+      "Glassmorphism",
+      "Generic SaaS dashboard screenshots",
+      "Stock photography of people"
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-12-15",
+      "area": "landing hero",
+      "choice": "Scanner Belt",
+      "detail": "Centered headline + CTAs over a full-width belt: voice-note cards cross a hi-vis scan line and come out as itemized quotes, with a live quote-total counter. Component: components/landing/quote-scanner.tsx. Adapted from MotionSites 'Distill' scanner mechanic.",
+      "rejected": [
+        "Tap-to-Talk (interactive mic console in hero)",
+        "Paid by Lunch (lock-screen notification feed)"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "components/ui"
+    },
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "CLAUDE.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:shadcn",
+      "source": "components.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-15T15:33:52.357Z"
+}
