@@ -1,10 +1,9 @@
-export default function Page() {
-  return (
-    <main className="mx-auto flex min-h-svh max-w-lg flex-col justify-center gap-3 px-6">
-      <h1 className="text-4xl font-semibold tracking-tight">Voice-to-Quote</h1>
-      <p className="text-muted-foreground">
-        Voice estimates for solo tradespeople.
-      </p>
-    </main>
-  )
+import { redirect } from "next/navigation"
+
+export default async function Home({searchParams}: PageProps<"/">) {
+  // Supabase falls back to the configured Site URL for unlisted redirect URLs.
+  const { code, error } = await searchParams
+  if (typeof code === "string") redirect(`/auth/confirm?code=${encodeURIComponent(code)}`)
+  if (error) redirect("/login?link=invalid")
+  redirect("/dashboard")
 }

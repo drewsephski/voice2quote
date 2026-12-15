@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      monthly_quote_usage: {
+        Row: {
+          month_start: string
+          quotes_created: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          month_start: string
+          quotes_created: number
+          user_id: string
+        }
+        Update: {
+          month_start?: string
+          quotes_created?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           business_name: string
