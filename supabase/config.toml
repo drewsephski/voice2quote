@@ -1,0 +1,11 @@
+project_id = "voice2quote"
+
+[auth]
+site_url = "http://localhost:3000"
+
+[db.seed]
+enabled = false
+
+[storage.buckets.contractor-logos]
+public = true
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp"]

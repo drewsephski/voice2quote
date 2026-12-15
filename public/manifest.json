@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Voice-to-Quote",
+  "short_name": "Voice-to-Quote",
+  "description": "Voice estimates for solo tradespeople.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [
+    { "src": "/icons/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
