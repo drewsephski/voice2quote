@@ -27,7 +27,7 @@ const TIMELINE: { time: string; title: string; body: string; visual: ReactNode }
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-title">
+    <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-14">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
         <h2 id="how-title" className="display max-w-[16ch] text-[2rem] text-balance sm:text-5xl">
           From the driver’s seat to a booked job.

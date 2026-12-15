@@ -1,28 +1,20 @@
 import Link from "next/link"
-import { Check } from "lucide-react"
+import { ArrowUp, Check, X } from "lucide-react"
 import { cn } from "cn"
 
-import type { CSSProperties } from "react"
-
 import { DemoLink } from "@/components/landing/demo-link"
+import { HEADLINE, HeroPoints, StartFreeLink, enter, hivisButton } from "@/components/landing/hero-shared"
+import { Faq } from "@/components/landing/faq"
+import { FinalCta } from "@/components/landing/final-cta"
 import { HowItWorks } from "@/components/landing/how-it-works"
 import { InteractiveDemo } from "@/components/landing/interactive-demo"
+import { QuoteScanner } from "@/components/landing/quote-scanner"
 import { buttonVariants } from "@/components/ui/button"
 import { Brand } from "@/components/workspace/brand"
 
-// Hi-vis yellow: reserved for the main action on each screen.
-const hivisButton =
-  "lift h-14 rounded-xl bg-(--hivis) px-7 text-base font-bold text-(--ink) hover:bg-(--hivis)/85 focus-visible:ring-(--ink)/30"
-
-// Each piece of the hero carries its entrance delay.
-const enter = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
-
-// Manual breaks keep the three lines close in length on wide screens.
-const HEADLINE = ["Turn a 10-second", "voice note into a signed", "quote and paid deposit."]
-
 export function LandingPage() {
   return (
-    <div className="landing min-h-svh antialiased">
+    <div id="top" className="landing min-h-svh antialiased">
       <SiteHeader />
       <main>
         <Hero />
@@ -30,6 +22,8 @@ export function LandingPage() {
         <HowItWorks />
         <WhySwitch />
         <Pricing />
+        <Faq />
+        <FinalCta />
       </main>
       <SiteFooter />
     </div>
@@ -66,7 +60,7 @@ function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <span className="blueprint" aria-hidden="true" />
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-5 pt-14 pb-20 text-center sm:px-8 sm:pt-24 sm:pb-28 lg:pt-32">
+      <div className="mx-auto flex max-w-4xl flex-col items-center px-5 pt-14 text-center sm:px-8 sm:pt-20 lg:pt-24">
         {/* Widest line is ~14em at wdth 125, so 6.8vw keeps all three lines on one row each from sm up. */}
         <h1 className="display w-max max-w-[calc(100vw-2.5rem)] text-[clamp(2.6rem,calc(6.8vw-0.25rem),7rem)] text-balance sm:max-w-[calc(100vw-4rem)]">
           {HEADLINE.map((line, i) => (
@@ -86,24 +80,15 @@ function Hero() {
           className="hero-in mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-6"
           style={enter(520)}
         >
-          <Link href="/login" className={cn(buttonVariants(), hivisButton, "w-full sm:w-auto")}>
-            Start Free — 3 Quotes/Mo
-          </Link>
+          <StartFreeLink className="w-full sm:w-auto" />
           <DemoLink className="lift inline-flex min-h-14 w-full items-center justify-center rounded-xl border-2 border-(--ink) px-7 text-base font-bold sm:w-auto">
             Try Interactive Demo
           </DemoLink>
         </div>
-        <ul
-          className="hero-in mt-9 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-(--steel)"
-          style={enter(620)}
-        >
-          {["No credit card required", "Works on iPhone & Android", "Setup in 2 minutes"].map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <Check className="size-4 text-(--ink)" strokeWidth={2.5} aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <HeroPoints className="mt-9 justify-center" style={enter(620)} />
+      </div>
+      <div className="hero-in mt-12 pb-16 sm:mt-16 sm:pb-24" style={enter(760)}>
+        <QuoteScanner />
       </div>
     </section>
   )
@@ -143,44 +128,105 @@ const COMPARISON: { label: string; us: string; them: string }[] = [
   { label: "Your client", us: "Opens a text link. Nothing to install.", them: "Portals, logins, PDF attachments" },
 ]
 
+// Small mono label above section headings and list rows.
+const kicker = "font-mono text-xs font-medium tracking-[0.16em] uppercase"
+
 function WhySwitch() {
   return (
     <section aria-labelledby="why-title" className="border-y border-(--line) bg-white">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-          <div>
-            <h2 id="why-title" className="display text-[2rem] text-balance sm:text-5xl">
-              Skip the crew software.
-            </h2>
-            <p className="mt-5 max-w-[34ch] text-lg leading-relaxed text-(--steel)">
-              Field-service suites are built for dispatching teams. You need the quote out and the deposit in.
-            </p>
-          </div>
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className={cn(kicker, "text-(--steel)")}>Why switch</p>
+          <h2 id="why-title" className="display mt-4 text-[2rem] text-balance sm:text-5xl">
+            Skip the crew software.
+          </h2>
+          <p className="mx-auto mt-5 max-w-[46ch] text-lg leading-relaxed text-pretty text-(--steel)">
+            Field-service suites are built for dispatching teams. You need the quote out and the deposit in.
+          </p>
+        </div>
 
-          <div>
-            <div className="grid grid-cols-2 gap-x-4 text-sm font-bold sm:grid-cols-[9rem_1fr_1fr]">
-              <span className="hidden sm:block" />
-              <span className="border-t-4 border-(--hivis) pt-3 pb-3">Voice-to-Quote</span>
-              <span className="border-t-4 border-transparent pt-3 pb-3 opacity-50">
-                Field-service suites
-              </span>
-            </div>
-            <dl className="border-t-2 border-(--ink)">
-              {COMPARISON.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid grid-cols-2 gap-x-4 gap-y-1.5 border-b border-(--line) py-4 sm:grid-cols-[9rem_1fr_1fr] sm:py-5"
-                >
-                  <dt className="col-span-2 text-sm text-(--steel) sm:col-span-1">{row.label}</dt>
-                  <dd className="font-bold">{row.us}</dd>
-                  <dd className="opacity-50">{row.them}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        {/* Both cards share one row grid (subgrid), so each comparison row lines up across them. */}
+        <div className="mt-12 grid gap-x-5 sm:mt-16 sm:grid-cols-2">
+          <ComparisonCard side="us" />
+          <ComparisonCard side="them" />
         </div>
       </div>
     </section>
+  )
+}
+
+function ComparisonCard({ side }: { side: "us" | "them" }) {
+  const us = side === "us"
+  const titleId = `compare-${side}`
+  return (
+    <div
+      role="group"
+      aria-labelledby={titleId}
+      className={cn(
+        "row-span-7 grid grid-rows-subgrid overflow-hidden rounded-3xl",
+        us
+          ? "work-slip border-2 border-(--ink) shadow-[0_28px_56px_-32px_rgb(19_35_58/0.55)]"
+          : "border border-(--line) bg-(--paper) max-sm:mt-5"
+      )}
+    >
+      <div className="px-6 pt-6 pb-5 sm:px-8 sm:pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 id={titleId} className={cn("text-lg font-bold", !us && "text-(--steel)")}>
+            {us ? (
+              <Brand />
+            ) : (
+              <span className="inline-flex min-h-9 items-center">Field-service suites</span>
+            )}
+          </h3>
+          {us && (
+            <span
+              className={cn(kicker, "rounded-full bg-(--ink) px-2.5 py-1 text-(--paper)")}
+            >
+              Built for one truck
+            </span>
+          )}
+        </div>
+        <p className="mt-3 text-(--steel)">
+          {us ? "Everything a solo pro needs. Nothing a dispatcher does." : "Made to run a crew from an office."}
+        </p>
+      </div>
+
+      <ul className="row-span-5 grid grid-rows-subgrid">
+        {COMPARISON.map((row) => (
+          <li
+            key={row.label}
+            className={cn("flex gap-3.5 border-t px-6 py-4 sm:px-8", us ? "border-(--ink)/12" : "border-(--line)")}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "mt-0.5 grid size-5 shrink-0 place-items-center rounded-md",
+                us ? "bg-(--ink) text-(--paper)" : "bg-(--ink)/8 text-(--steel)"
+              )}
+            >
+              {us ? <Check className="size-3.5" strokeWidth={3} /> : <X className="size-3.5" strokeWidth={2.5} />}
+            </span>
+            <div>
+              <p className={cn(kicker, "text-(--steel)")}>{row.label}</p>
+              <p className={cn("mt-1", us ? "font-semibold" : "text-(--steel)")}>{us ? row.us : row.them}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div
+        className={cn(
+          "flex items-center border-t px-6 py-6 sm:px-8",
+          us ? "border-(--ink)/12" : "border-(--line)"
+        )}
+      >
+        {us ? (
+          <StartFreeLink className="w-full" />
+        ) : (
+          <p className="text-sm text-(--steel)">A fine fit if you run a crew and an office.</p>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -191,6 +237,7 @@ const PLANS = [
     note: "For your next few jobs.",
     cta: "Start Free",
     pro: false,
+    lead: "Includes",
     features: ["3 quotes per month", "Voice-to-quote AI", "Shareable client link + finger signature", "Native SMS sharing"],
   },
   {
@@ -199,6 +246,7 @@ const PLANS = [
     note: "For pros quoting every week.",
     cta: "Start Free, Upgrade Anytime",
     pro: true,
+    lead: "Everything in Free, plus",
     features: [
       "Unlimited quotes",
       "Your business logo on every estimate",
@@ -210,29 +258,57 @@ const PLANS = [
 
 function Pricing() {
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-14">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-28">
-        <h2 id="pricing-title" className="display text-[2rem] text-balance sm:text-5xl">
-          Pay when it pays for itself.
-        </h2>
-        <p className="mt-4 text-lg text-(--steel)">No credit card to start. Cancel anytime.</p>
+    <section id="pricing" aria-labelledby="pricing-title" className="relative isolate scroll-mt-14 overflow-hidden">
+      <span className="blueprint" aria-hidden="true" />
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className={cn(kicker, "text-(--steel)")}>Pricing</p>
+          <h2 id="pricing-title" className="display mt-4 text-[2rem] text-balance sm:text-5xl">
+            Pay when it pays for itself.
+          </h2>
+          <p className="mx-auto mt-5 max-w-[44ch] text-lg leading-relaxed text-pretty text-(--steel)">
+            Free covers your next few jobs. Pro is for when quoting is every week.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:max-w-5xl">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:mt-16 md:grid-cols-2">
           {PLANS.map((plan) => (
-            <div
+            <article
               key={plan.name}
+              aria-labelledby={`plan-${plan.pro ? "pro" : "free"}`}
               className={cn(
                 "flex flex-col rounded-3xl p-7 sm:p-9",
-                plan.pro ? "on-ink bg-(--ink) text-(--paper)" : "border-2 border-(--ink) bg-white"
+                plan.pro
+                  ? "on-ink bg-(--ink) text-(--paper) shadow-[0_32px_64px_-36px_rgb(19_35_58/0.8)]"
+                  : "border-2 border-(--ink) bg-white"
               )}
             >
-              <h3 className="text-lg font-bold">{plan.name}</h3>
-              <p className="mt-5 flex items-baseline gap-1.5">
-                <span className={cn("display text-6xl tabular-nums", plan.pro && "text-(--hivis)")}>{plan.price}</span>
-                <span className={plan.pro ? "text-[#a9b3c1]" : "text-(--steel)"}>/mo</span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 id={`plan-${plan.pro ? "pro" : "free"}`} className="text-xl font-bold">
+                  {plan.name}
+                </h3>
+                {plan.pro && (
+                  <span className={cn(kicker, "rounded-full bg-white/12 px-2.5 py-1")}>
+                    Recommended
+                  </span>
+                )}
+              </div>
+              <p className="mt-1.5 text-(--steel)">{plan.note}</p>
+
+              <p
+                className={cn(
+                  "mt-7 flex items-baseline gap-2 border-y py-6",
+                  plan.pro ? "border-white/15" : "border-(--line)"
+                )}
+              >
+                <span className={cn("display text-6xl tabular-nums", plan.pro && "text-(--hivis)")}>
+                  {plan.price}
+                </span>
+                <span className="text-(--steel)">per month</span>
               </p>
-              <p className={cn("mt-2", plan.pro ? "text-[#a9b3c1]" : "text-(--steel)")}>{plan.note}</p>
-              <ul className={cn("mt-7 grid gap-3.5 border-t pt-7", plan.pro ? "border-white/15" : "border-(--line)")}>
+
+              <p className={cn(kicker, "mt-7 text-(--steel)")}>{plan.lead}</p>
+              <ul className="mt-4 grid gap-3.5">
                 {plan.features.map((f) => (
                   <li key={f} className="flex gap-3">
                     <Check
@@ -244,36 +320,88 @@ function Pricing() {
                   </li>
                 ))}
               </ul>
+
               <Link
                 href="/login"
                 className={cn(
                   buttonVariants(),
-                  "lift mt-9 h-auto min-h-14 w-full rounded-xl py-3 text-base font-bold whitespace-normal",
-                  plan.pro && hivisButton
+                  "lift mt-auto h-auto min-h-14 w-full rounded-xl py-3 text-base font-bold whitespace-normal",
+                  plan.pro
+                    ? hivisButton
+                    : "border-2 border-(--ink) bg-transparent text-(--ink) hover:bg-(--ink)/5"
                 )}
               >
                 {plan.cta}
               </Link>
-            </div>
+            </article>
           ))}
         </div>
+
+        <p className="mt-8 text-center text-sm text-(--steel)">No credit card to start. Cancel anytime.</p>
       </div>
     </section>
   )
 }
 
+const FOOTER_COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { label: "Live demo", href: "#demo" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { label: "Start free", href: "/login" },
+      { label: "Sign in", href: "/login" },
+    ],
+  },
+]
+
 function SiteFooter() {
   return (
-    <footer className="border-t border-(--line)">
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <Brand />
-        <div className="flex items-center gap-6 text-sm text-(--steel)">
-          <p>© {new Date().getFullYear()} Voice-to-Quote</p>
-          <Link href="/login" className="inline-flex min-h-11 items-center font-semibold text-(--ink) hover:underline">
-            Sign in
-          </Link>
+    <footer className="relative overflow-hidden border-t border-(--line) bg-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-14 pb-8 sm:px-8 md:grid-cols-12 md:pt-20">
+        <div className="md:col-span-6">
+          <Brand />
+          <p className="mt-4 max-w-[36ch] leading-relaxed text-(--steel)">
+            Speak the job, text the quote, collect the deposit. Built for solo tradespeople.
+          </p>
         </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-5 md:col-start-8">
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title}>
+              <p className={cn(kicker, "text-(--steel)")}>{col.title}</p>
+              <ul className="mt-2">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex min-h-11 items-center font-medium text-(--ink)/80 hover:text-(--ink) hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 text-sm text-(--steel) sm:px-8">
+        <p className="font-mono tabular-nums">© {new Date().getFullYear()} Voice-to-Quote</p>
+        <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 hover:text-(--ink)">
+          Back to top
+          <ArrowUp className="size-4" aria-hidden="true" />
+        </a>
+      </div>
+      <p aria-hidden="true" className="footer-wordmark mt-4 sm:mt-8">
+        Voice-to-Quote
+      </p>
     </footer>
   )
 }
