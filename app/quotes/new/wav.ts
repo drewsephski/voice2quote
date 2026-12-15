@@ -1,7 +1,6 @@
 const TARGET_RATE = 16_000
 
-// Browsers record webm (Chrome, Firefox) or mp4 (Safari). Gemini reliably accepts WAV,
-// so decode the recording and re-encode it as small 16 kHz mono PCM.
+// Normalize browser recordings to 16 kHz mono PCM WAV for the quote parser.
 export async function toSpeechWav(recording: Blob): Promise<Blob> {
   const AudioCtx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
   const context = new AudioCtx()

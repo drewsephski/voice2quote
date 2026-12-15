@@ -1,8 +1,8 @@
 # Voice-to-Quote
 
-A mobile-first, installable web app (PWA) for solo tradespeople. Record a voice note describing a job, and Gemini turns it into an itemized estimate. Send the client a link by text message; the client reviews the quote, signs it, and pays a deposit through Stripe.
+A mobile-first, installable web app (PWA) for solo tradespeople. Record a voice note describing a job to create an itemized estimate. Send the client a link by text message so they can review the quote, sign it, and pay a deposit through Stripe.
 
-**Stack:** Next.js 16 (App Router), Tailwind CSS v4 with shadcn/ui, Supabase (Postgres, magic-link auth, storage), Gemini 2.5 Flash through OpenRouter, Stripe Connect (Express accounts) with Checkout, and Resend.
+**Stack:** Next.js 16 (App Router), Tailwind CSS v4 with shadcn/ui, Supabase (Postgres, magic-link auth, storage), Xiaomi MiMo V2.6 Flash through OpenRouter, Stripe Connect (Express accounts) with Checkout, and Resend.
 
 ## Local setup
 
@@ -81,9 +81,9 @@ Free accounts can create 3 quotes per calendar month (UTC). There is no billing 
 update public.profiles set plan_tier = 'pro' where id = '<auth user id>';
 ```
 
-## 2. Gemini (through OpenRouter)
+## 2. OpenRouter
 
-Voice and text parsing call the `google/gemini-2.5-flash` model through OpenRouter's chat completions API, using audio input and a strict JSON schema.
+Voice and text parsing call the `xiaomi/mimo-v2.6-flash` model through OpenRouter's chat completions API, using audio input and a strict JSON schema.
 
 1. Create an account at [openrouter.ai](https://openrouter.ai) and add credits.
 2. Create a key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and set it as `OPENROUTER_API_KEY`.

@@ -11,7 +11,7 @@ Prioritize speed, mobile ergonomics (large tap targets, thumb-friendly layout), 
 - **Framework:** Next.js (App Router) + TypeScript
 - **Styling:** Tailwind CSS + shadcn/ui (clean, high-contrast, mobile-first UI)
 - **Database, Auth & Storage:** Supabase (Postgres, Magic Link/Email Auth, Storage bucket for contractor logos)
-- **Voice-to-Quote AI:** Google Gemini API (`gemini-2.5-flash`) using native audio input + Structured Outputs (JSON Schema)
+- **Voice-to-Quote AI:** Xiaomi MiMo V2.6 Flash (`xiaomi/mimo-v2.6-flash`) through OpenRouter, using native audio input and structured outputs (JSON Schema)
 - **Payments:** Stripe Connect (Express accounts) + Stripe Checkout for client deposit payments
 - **Email Notifications:** Resend (notify contractor when a quote is viewed, approved, or paid)
 - **PWA:** Web App Manifest (`manifest.json`) + mobile viewport meta tags so users can "Add to Home Screen"
@@ -88,7 +88,7 @@ Create SQL migrations with Row Level Security (RLS) enabled:
 - Show live recording timer + visual pulse.
 - Also provide a fallback text input ("Or type/paste job details") in case mic permissions are denied.
 - On stop, send audio directly to `/api/ai/parse-quote`.
-- Server route sends audio to Gemini `gemini-2.5-flash` with strict JSON Schema output:
+- Server route sends audio to MiMo V2.6 Flash with strict JSON Schema output:
 
   ```json
   {
@@ -136,6 +136,6 @@ Work in phases and verify each phase compiles with zero TypeScript errors before
 
 1. Phase 1: Scaffold Next.js app, Tailwind, shadcn/ui, PWA manifest, .env.example, and Supabase SQL migration + typed helpers.
 2. Phase 2: Build Auth, /settings profile page, and /dashboard.
-3. Phase 3: Build /quotes/new (audio recorder + Gemini structured-output API route) and /quotes/[id] (editor + native SMS share).
+3. Phase 3: Build /quotes/new (audio recorder + structured-output API route) and /quotes/[id] (editor + native SMS share).
 4. Phase 4: Build public /q/[public_slug] view, signature pad, Stripe Connect Express onboarding + Checkout + webhook, and Resend email triggers.
-5. Phase 5: Provide a concise README.md with exact setup steps for Supabase, Gemini API, Stripe Connect, Resend, and Vercel deployment.
+5. Phase 5: Provide a concise README.md with exact setup steps for Supabase, OpenRouter, Stripe Connect, Resend, and Vercel deployment.
