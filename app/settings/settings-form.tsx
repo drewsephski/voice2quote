@@ -29,7 +29,7 @@ export function SettingsForm({ initial, logoUrl, isSetup }: Props) {
     <div className="grid gap-2">
       <label htmlFor={name} className="text-sm font-medium">{label}</label>
       <Input id={name} name={name} defaultValue={values[name]} aria-invalid={errors[name] ? true : undefined}
-        aria-describedby={errors[name] ? `${name}-error` : hint ? `${name}-hint` : undefined} className="h-12" {...props} />
+        aria-describedby={errors[name] ? `${name}-error` : hint ? `${name}-hint` : undefined} className="h-12 rounded-xl bg-card px-3.5" {...props} />
       {errors[name]
         ? <p id={`${name}-error`} className="text-sm text-destructive">{errors[name]}</p>
         : hint && <p id={`${name}-hint`} className="text-sm text-muted-foreground">{hint}</p>}
@@ -39,7 +39,7 @@ export function SettingsForm({ initial, logoUrl, isSetup }: Props) {
 
   return <form action={action} className="grid gap-8">
     <fieldset className="grid gap-5">
-      <legend className="mb-4 text-lg font-semibold">Business</legend>
+      <legend className="mb-4 text-xl font-bold">Business</legend>
       {field("business_name", "Business name", { autoComplete: "organization", required: true, maxLength: 120 })}
       {field("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", required: true }, "Shown on your estimates so clients can reach you.")}
       {field("email", "Email", { type: "email", autoComplete: "email", required: true, maxLength: 254 }, "We’ll send quote updates here.")}
@@ -82,7 +82,7 @@ export function SettingsForm({ initial, logoUrl, isSetup }: Props) {
     </fieldset>
 
     <fieldset className="grid gap-5">
-      <legend className="mb-4 text-lg font-semibold">Quote defaults</legend>
+      <legend className="mb-4 text-xl font-bold">Quote defaults</legend>
       <div className="grid gap-5 sm:grid-cols-2">
         {field("default_tax_rate", "Tax rate (%)", { inputMode: "decimal", required: true })}
         {field("default_deposit_percent", "Deposit (%)", { inputMode: "decimal", required: true })}
@@ -90,7 +90,7 @@ export function SettingsForm({ initial, logoUrl, isSetup }: Props) {
     </fieldset>
 
     {state.error && <p role="alert" className="text-sm text-destructive">{state.error}</p>}
-    <Button type="submit" disabled={pending} className="h-12 text-base">
+    <Button type="submit" disabled={pending} className="h-13 rounded-xl text-base font-bold">
       {pending ? "Saving…" : isSetup ? "Save and continue" : "Save settings"}
     </Button>
   </form>

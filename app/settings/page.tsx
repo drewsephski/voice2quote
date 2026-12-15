@@ -17,8 +17,8 @@ export default async function Settings({ searchParams }: PageProps<"/settings">)
       ? <header className="mx-auto max-w-2xl px-4 py-4 sm:px-8"><Brand /></header>
       : <WorkspaceHeader current="settings" />}
     <main className="mx-auto max-w-2xl px-4 pt-6 pb-16 sm:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight">{isSetup ? "Set up your business" : "Settings"}</h1>
-      <p className="mt-2 mb-8 text-muted-foreground">
+      <h1 className="display text-4xl sm:text-5xl">{isSetup ? "Set up your business" : "Settings"}</h1>
+      <p className="mt-3 mb-10 text-lg text-muted-foreground">
         {isSetup ? "Clients see these details on every estimate you send." : "Update the details clients see on your estimates."}
       </p>
       <SettingsForm isSetup={isSetup} logoUrl={profile?.logo_url ?? null} initial={{

@@ -1,14 +1,16 @@
 "use client"
 
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react"
+import { cn } from "cn"
 
 export type SignaturePadHandle = { toDataURL: () => string; clear: () => void }
 type Point = { x: number; y: number }
 
-export function SignaturePad({ ref, onInkChange, disabled }: {
+export function SignaturePad({ ref, onInkChange, disabled, className }: {
   ref?: Ref<SignaturePadHandle>
   onInkChange: (hasInk: boolean) => void
   disabled?: boolean
+  className?: string
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const strokes = useRef<Point[][]>([])
@@ -66,7 +68,7 @@ export function SignaturePad({ ref, onInkChange, disabled }: {
     ref={canvasRef}
     role="img"
     aria-label="Signature box. Draw your signature with your finger or mouse."
-    className="h-44 w-full cursor-crosshair touch-none rounded-xl border-2 border-dashed border-border bg-white data-disabled:opacity-60"
+    className={cn("h-44 w-full cursor-crosshair touch-none rounded-xl border-2 border-dashed border-border bg-white data-disabled:opacity-60", className)}
     data-disabled={disabled || undefined}
     onPointerDown={(event) => {
       if (disabled) return

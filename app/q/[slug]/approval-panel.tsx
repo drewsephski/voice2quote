@@ -63,7 +63,7 @@ export function ApprovalPanel({ slug, mode, acceptsPayment, depositLabel, busine
     return <div className="grid gap-3">
       {canceled && <p className="text-sm text-muted-foreground">Payment wasn’t completed. You can try again whenever you’re ready.</p>}
       <p className="text-sm">You’ve signed this estimate. Pay the deposit to confirm your booking.</p>
-      <Button className="h-14 text-base" disabled={pending}
+      <Button className="h-14 rounded-xl text-base font-bold" disabled={pending}
         onClick={() => startTransition(async () => finish(await payDeposit(slug)))}>
         {busy ?? `Pay Deposit (${depositLabel})`}
       </Button>
@@ -73,13 +73,13 @@ export function ApprovalPanel({ slug, mode, acceptsPayment, depositLabel, busine
 
   return <div className="grid gap-3">
     <div className="flex items-end justify-between">
-      <p className="text-sm font-medium">Sign below to approve</p>
+      <p className="text-sm font-bold">Sign below to approve</p>
       <button type="button" className="min-h-11 px-2 text-sm text-muted-foreground underline-offset-4 hover:underline disabled:opacity-50"
         disabled={!hasInk || pending} onClick={() => pad.current?.clear()}>Clear</button>
     </div>
     <SignaturePad ref={pad} onInkChange={(ink) => { setHasInk(ink); if (ink) setError(null) }} disabled={pending} />
     <p className="text-xs text-muted-foreground">By signing, you approve this estimate from {businessName}.</p>
-    <Button className="h-14 text-base" disabled={pending}
+    <Button className="h-14 rounded-xl text-base font-bold" disabled={pending}
       onClick={() => {
         if (!hasInk || !pad.current) {
           setError("Please sign in the box above.")
