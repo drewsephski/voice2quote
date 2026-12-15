@@ -1,13 +1,11 @@
 import Link from "next/link"
-import { Archivo } from "next/font/google"
 import { Check } from "lucide-react"
 import { cn } from "cn"
 
+import { DemoLink } from "@/components/landing/demo-link"
 import { InteractiveDemo } from "@/components/landing/interactive-demo"
 import { buttonVariants } from "@/components/ui/button"
 import { Brand } from "@/components/workspace/brand"
-
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" })
 
 // Hi-vis yellow: reserved for the main action on each screen.
 const hivisButton =
@@ -15,7 +13,7 @@ const hivisButton =
 
 export function LandingPage() {
   return (
-    <div className={cn(archivo.variable, "landing min-h-svh antialiased")}>
+    <div className="landing min-h-svh antialiased">
       <SiteHeader />
       <main>
         <Hero />
@@ -60,7 +58,7 @@ function Hero() {
     <section>
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:pt-28">
         <h1 className="display max-w-[14ch] text-[2.6rem] text-balance sm:text-7xl lg:text-[5.75rem]">
-          Turn a 20-second voice note into a signed quote and paid deposit.
+          Turn a 10-second voice note into a signed quote and paid deposit.
         </h1>
         <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-(--steel) sm:mt-8 sm:text-xl">
           Built for solo tradespeople. Speak the job from your truck, text a clean estimate link in one tap, and
@@ -70,12 +68,9 @@ function Hero() {
           <Link href="/login" className={cn(buttonVariants(), hivisButton, "w-full sm:w-auto")}>
             Start Free — 3 Quotes/Mo
           </Link>
-          <a
-            href="#demo"
-            className="inline-flex min-h-14 items-center justify-center rounded-xl border-2 border-(--ink) px-7 text-base font-bold sm:border-0 sm:px-1 sm:underline sm:decoration-2 sm:underline-offset-[6px] sm:hover:decoration-(--hivis)"
-          >
+          <DemoLink className="inline-flex min-h-14 items-center justify-center rounded-xl border-2 border-(--ink) px-7 text-base font-bold sm:border-0 sm:px-1 sm:underline sm:decoration-2 sm:underline-offset-[6px] sm:hover:decoration-(--hivis)">
             Try Interactive Demo
-          </a>
+          </DemoLink>
         </div>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-(--steel)">
           {["No credit card required", "Works on iPhone & Android", "Setup in 2 minutes"].map((item) => (
@@ -94,17 +89,18 @@ function DemoSection() {
   return (
     <section id="demo" aria-labelledby="demo-title" className="on-ink scroll-mt-14 bg-(--ink) text-(--paper)">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="max-w-xl">
-          <h2 id="demo-title" className="display text-[2rem] text-balance sm:text-5xl">
-            Tap a job. Watch it become a quote.
-          </h2>
-          <p className="mt-4 text-lg text-[#a9b3c1]">
-            No signup. The phone shows the exact page your client opens from your text.
-          </p>
-        </div>
-        <div className="mt-10 sm:mt-14">
-          <InteractiveDemo />
-        </div>
+        <InteractiveDemo
+          intro={
+            <div className="max-w-xl">
+              <h2 id="demo-title" className="display text-[2rem] text-balance sm:text-5xl">
+                Tap a job. Watch it become a quote.
+              </h2>
+              <p className="mt-4 text-lg text-[#a9b3c1]">
+                No signup. The phone shows the exact page your client opens from your text.
+              </p>
+            </div>
+          }
+        />
       </div>
     </section>
   )
@@ -115,7 +111,7 @@ const TIMELINE = [
   {
     time: "0:00",
     title: "Speak the job",
-    body: "Talk for 15–30 seconds: who it’s for, the work, parts, prices. You get an itemized estimate with tax and deposit worked out.",
+    body: "Talk for about ten seconds: who it’s for, the work, parts, prices. You get an itemized estimate with tax and deposit worked out.",
   },
   {
     time: "0:30",

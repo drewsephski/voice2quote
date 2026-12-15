@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server"
 
 const title = "Voice-to-Quote — Voice Estimates & Deposits for Solo Tradespeople"
 const description =
-  "Speak the job for 20 seconds, text your client a clean estimate link, and collect their signature and deposit before you roll out. Free for 3 quotes a month."
+  "Speak the job for ten seconds, text your client a clean estimate link, and collect their signature and deposit before you roll out. Free for 3 quotes a month."
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),

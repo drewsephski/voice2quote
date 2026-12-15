@@ -18,9 +18,9 @@ export default async function NewQuote() {
     <Link href="/dashboard" className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium hover:bg-muted">
       <ChevronLeft className="size-4" aria-hidden="true" />Quotes
     </Link>
-    <h1 className="mt-3 text-3xl font-semibold tracking-tight">New voice quote</h1>
+    <h1 className="display mt-4 text-4xl">New voice quote</h1>
     {quota.reached
-      ? <div className="mt-8 rounded-2xl border px-6 py-10 text-center">
+      ? <div className="mt-8 rounded-2xl bg-card px-6 py-10 text-center ring-1 ring-border">
           <p className="text-lg font-semibold">You’ve used this month’s free quotes</p>
           <p className="mt-2 text-muted-foreground">
             The Free plan includes {FREE_MONTHLY_QUOTES} new quotes per month. Upgrade to Pro for unlimited quotes, or create more after your limit resets on {resetsOn}.
@@ -28,7 +28,7 @@ export default async function NewQuote() {
           <Link href="/dashboard" className={buttonVariants({ variant: "outline", className: "mt-6 h-11 px-5" })}>Back to quotes</Link>
         </div>
       : <>
-          <p className="mt-2 mb-6 text-muted-foreground">
+          <p className="mt-3 mb-6 text-lg leading-relaxed text-muted-foreground">
             Say the client’s name, the work, and your prices. We’ll turn it into an estimate you can edit.
           </p>
           <QuoteCapture />

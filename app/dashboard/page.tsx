@@ -33,7 +33,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
     <WorkspaceHeader current="dashboard" />
     <main className="mx-auto max-w-4xl px-4 pt-6 pb-32 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Quotes</h1>
+        <h1 className="display text-4xl sm:text-5xl">Quotes</h1>
         {quota.limited && <p className="text-sm text-muted-foreground">
           <strong className="font-semibold text-foreground">{Math.min(quota.used, FREE_MONTHLY_QUOTES)} of {FREE_MONTHLY_QUOTES}</strong> free quotes used this month
         </p>}
@@ -51,21 +51,21 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
       </div>
 
       {quotes.data.length === 0
-        ? <div className="mt-10 rounded-2xl border border-dashed px-6 py-14 text-center">
-            <p className="font-medium">{filter === "all" ? "No quotes yet" : `No ${filter} quotes`}</p>
+        ? <div className="mt-8 rounded-2xl border-2 border-dashed px-6 py-14 text-center">
+            <p className="text-lg font-bold">{filter === "all" ? "No quotes yet" : `No ${filter} quotes`}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {filter === "all" ? "Tap New Voice Quote and describe the job to create your first estimate." : "Quotes appear here as their status changes."}
             </p>
           </div>
-        : <ul className="mt-5 divide-y rounded-2xl border">
+        : <ul className="mt-6 divide-y overflow-hidden rounded-2xl bg-card ring-1 ring-border">
             {quotes.data.map((q) => <li key={q.id}>
-              <Link href={`/quotes/${q.id}`} className="flex min-h-18 items-center gap-3 px-4 py-3 hover:bg-muted/60">
+              <Link href={`/quotes/${q.id}`} className="flex min-h-18 items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/60 sm:px-5">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{q.client_name}</p>
+                  <p className="truncate font-bold">{q.client_name}</p>
                   <p className="truncate text-sm text-muted-foreground">{q.job_title} · {formatShortDate(q.created_at)}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <span className="font-semibold tabular-nums">{formatMoney(q.total)}</span>
+                  <span className="wide font-bold tabular-nums">{formatMoney(q.total)}</span>
                   <StatusBadge status={q.status} />
                 </div>
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

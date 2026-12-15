@@ -127,9 +127,9 @@ export function QuoteCapture() {
   }
 
   if (phase === "processing") {
-    return <div role="status" className="flex flex-col items-center gap-4 rounded-2xl border px-6 py-16 text-center">
+    return <div role="status" className="flex flex-col items-center gap-4 rounded-2xl bg-card px-6 py-16 text-center ring-1 ring-border">
       <Loader2 className="size-10 motion-safe:animate-spin" aria-hidden="true" />
-      <p className="text-lg font-semibold">Building your quote…</p>
+      <p className="text-lg font-bold">Building your quote…</p>
       <p className="text-sm text-muted-foreground">This usually takes a few seconds.</p>
     </div>
   }
@@ -147,18 +147,18 @@ export function QuoteCapture() {
               disabled={phase === "starting"}
               aria-label={recording ? "Stop recording" : "Start recording"}
               className={cn(
-                "relative grid size-36 place-items-center rounded-full shadow-xl transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring/60 disabled:opacity-60",
-                recording ? "bg-red-600 text-white" : "bg-primary text-primary-foreground hover:bg-primary/90",
+                "relative grid size-36 place-items-center rounded-full shadow-[0_20px_40px_-14px_rgb(19_35_58/0.5)] transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring/60 disabled:opacity-60",
+                recording ? "bg-red-600 text-white" : "bg-hivis text-ink hover:bg-hivis/90",
               )}
             >
               {recording ? <Square className="size-10 fill-current" aria-hidden="true" /> : <Mic className="size-14" aria-hidden="true" />}
             </button>
           </div>
-          <p className="mt-6 text-2xl font-semibold tabular-nums" aria-live="polite">
+          <p className="wide mt-6 text-2xl font-bold tabular-nums" aria-live="polite">
             {recording ? clock(elapsed) : phase === "starting" ? "Starting…" : "Tap to record"}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {recording ? `Tap to stop · ${clock(MAX_SECONDS - Math.min(elapsed, MAX_SECONDS))} left` : "15–30 seconds is plenty"}
+            {recording ? `Tap to stop · ${clock(MAX_SECONDS - Math.min(elapsed, MAX_SECONDS))} left` : "About 10 seconds is plenty"}
           </p>
         </section>
       : <p className="rounded-xl bg-muted px-4 py-3 text-sm">Voice recording isn’t available in this browser. Type the job details below.</p>}
@@ -189,9 +189,9 @@ export function QuoteCapture() {
         rows={4}
         disabled={recording}
         placeholder="Maria Lopez. Replace 50-gallon water heater: unit $1,400, 4 hours labor at $110/hr, $75 haul-away."
-        className="min-h-28"
+        className="min-h-28 rounded-xl bg-card px-3.5 py-3"
       />
-      <Button type="submit" variant="outline" className="h-12 text-base" disabled={recording || phase === "starting"}>Create quote</Button>
+      <Button type="submit" variant="outline" className="h-12 rounded-xl text-base font-bold" disabled={recording || phase === "starting"}>Create quote</Button>
     </form>
   </div>
 }

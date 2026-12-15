@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Archivo, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 import { Toaster } from "@/components/ui/sonner"
@@ -16,10 +16,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#171717",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1b2d" },
+  ],
 }
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+// Archivo's width axis drives the wide `.display` headlines.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -39,7 +43,7 @@ export default function RootLayout({
         "antialiased",
         fontMono.variable,
         "font-sans",
-        geist.variable
+        archivo.variable
       )}
     >
       <body>

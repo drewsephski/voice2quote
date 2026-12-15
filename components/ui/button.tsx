@@ -8,6 +8,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        // Tape-measure yellow: the one main action on a screen.
+        hivis:
+          "bg-hivis font-bold text-ink hover:bg-hivis/85 focus-visible:border-ink/40 focus-visible:ring-ink/25",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:

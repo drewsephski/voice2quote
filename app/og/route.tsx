@@ -38,7 +38,7 @@ export function GET() {
           Voice-to-Quote
         </div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
-          Turn a 20-second voice note into a signed quote and paid deposit.
+          Turn a 10-second voice note into a signed quote and paid deposit.
         </div>
         <div style={{ display: "flex", gap: "16px", fontSize: 28, color: "#a9b3c1" }}>
           Built for solo tradespeople. Free for 3 quotes a month.

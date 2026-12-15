@@ -29,7 +29,7 @@ export default async function PublicQuote({ params, searchParams }: PageProps<"/
   const open = quote.status === "draft" || quote.status === "sent" || quote.status === "viewed"
   const mode = !quote.signed ? "sign" : query.paid === "1" ? "confirming" : "pay"
 
-  return <div className="min-h-svh bg-muted/40">
+  return <div className="min-h-svh bg-background">
     {quote.status === "sent" && <ViewTracker slug={slug} />}
     <main className="mx-auto max-w-xl px-4 py-6 sm:py-10">
       <header className="flex items-center gap-4">
@@ -38,18 +38,18 @@ export default async function PublicQuote({ params, searchParams }: PageProps<"/
           <img src={profile.logo_url} alt="" className="size-16 shrink-0 rounded-xl border bg-white object-contain" />
         )}
         <div className="min-w-0">
-          <p className="truncate text-xl font-semibold">{profile.business_name}</p>
+          <p className="truncate text-xl font-bold">{profile.business_name}</p>
           <a href={telHref} className="mt-0.5 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
             <Phone className="size-4" aria-hidden="true" />{profile.phone}
           </a>
         </div>
       </header>
 
-      <article className="mt-5 rounded-2xl border bg-background p-5 shadow-sm sm:p-7">
+      <article className="mt-5 rounded-2xl bg-card p-5 shadow-[0_1px_0_var(--line),0_12px_32px_-20px_rgb(19_35_58/0.35)] sm:p-7">
         <p className="text-sm text-muted-foreground">
           Estimate{quote.client_name ? ` for ${quote.client_name}` : ""} · {longDate(quote.created_at)}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight">{quote.job_title}</h1>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight">{quote.job_title}</h1>
         {quote.job_summary && <p className="mt-3 leading-relaxed text-muted-foreground">{quote.job_summary}</p>}
 
         <h2 className="sr-only">Itemized breakdown</h2>
@@ -66,14 +66,14 @@ export default async function PublicQuote({ params, searchParams }: PageProps<"/
         <dl className="mt-4 grid gap-2 text-sm tabular-nums">
           <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd>{formatMoney(quote.subtotal)}</dd></div>
           <div className="flex justify-between"><dt className="text-muted-foreground">Tax ({Number(quote.tax_rate)}%)</dt><dd>{formatMoney(quote.tax_amount)}</dd></div>
-          <div className="flex justify-between border-t pt-3 text-lg font-semibold"><dt>Total</dt><dd>{formatMoney(quote.total)}</dd></div>
-          {quote.deposit_amount > 0 && <div className="flex justify-between rounded-lg bg-muted px-3 py-2 font-medium">
+          <div className="flex items-baseline justify-between border-t pt-3 font-bold"><dt className="text-lg">Total</dt><dd className="display text-3xl">{formatMoney(quote.total)}</dd></div>
+          {quote.deposit_amount > 0 && <div className="flex justify-between rounded-lg bg-hivis/30 px-3 py-2 font-semibold dark:bg-hivis/15">
             <dt>Deposit due ({Number(quote.deposit_percent)}%)</dt><dd>{depositLabel}</dd>
           </div>}
         </dl>
       </article>
 
-      <section aria-label="Approval" className="mt-5 rounded-2xl border bg-background p-5 shadow-sm sm:p-7">
+      <section aria-label="Approval" className="mt-5 rounded-2xl bg-card p-5 shadow-[0_1px_0_var(--line),0_12px_32px_-20px_rgb(19_35_58/0.35)] sm:p-7">
         {quote.status === "paid" && quote.paid_at
           ? <Confirmation title="Deposit paid — you’re booked" body={`You paid ${depositLabel} on ${longDate(quote.paid_at)}. ${profile.business_name} will be in touch to schedule the work.`} />
           : quote.status === "approved" && quote.approved_at
@@ -89,9 +89,9 @@ export default async function PublicQuote({ params, searchParams }: PageProps<"/
 
 function Confirmation({ title, body }: { title: string; body: string }) {
   return <div role="status" className="flex gap-3">
-    <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-emerald-600" aria-hidden="true" />
+    <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-paid" aria-hidden="true" />
     <div>
-      <p className="font-semibold">{title}</p>
+      <p className="font-bold">{title}</p>
       <p className="mt-1 text-sm text-muted-foreground">{body}</p>
     </div>
   </div>

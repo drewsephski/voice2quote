@@ -123,7 +123,7 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
 
   return <>
     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <h1 className="text-3xl font-semibold tracking-tight">Edit quote</h1>
+      <h1 className="display text-4xl">Edit quote</h1>
       <StatusBadge status={status} />
     </div>
     <p className="mt-1 text-sm text-muted-foreground">Created {formatShortDate(createdAt)}</p>
@@ -135,29 +135,29 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
 
     <fieldset disabled={locked || pending} className="mt-6 grid gap-8 pb-44">
       <section className="grid gap-4">
-        <h2 className="text-lg font-semibold">Client</h2>
+        <h2 className="text-xl font-bold">Client</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-2">
             <label htmlFor="client_name" className="text-sm font-medium">Name</label>
             <Input id="client_name" value={draft.client_name} onChange={(e) => set("client_name", e.target.value)}
-              autoComplete="off" maxLength={120} className="h-12" {...invalid("client_name")} />
+              autoComplete="off" maxLength={120} className="h-12 rounded-xl bg-card px-3.5" {...invalid("client_name")} />
             {fieldError("client_name")}
           </div>
           <div className="grid gap-2">
             <label htmlFor="client_phone" className="text-sm font-medium">Mobile phone</label>
             <Input id="client_phone" type="tel" inputMode="tel" value={draft.client_phone}
-              onChange={(e) => set("client_phone", e.target.value)} autoComplete="off" className="h-12" {...invalid("client_phone")} />
+              onChange={(e) => set("client_phone", e.target.value)} autoComplete="off" className="h-12 rounded-xl bg-card px-3.5" {...invalid("client_phone")} />
             {fieldError("client_phone")}
           </div>
         </div>
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-lg font-semibold">Job</h2>
+        <h2 className="text-xl font-bold">Job</h2>
         <div className="grid gap-2">
           <label htmlFor="job_title" className="text-sm font-medium">Title</label>
           <Input id="job_title" value={draft.job_title} onChange={(e) => set("job_title", e.target.value)}
-            maxLength={120} className="h-12" {...invalid("job_title")} />
+            maxLength={120} className="h-12 rounded-xl bg-card px-3.5" {...invalid("job_title")} />
           {fieldError("job_title")}
         </div>
         <div className="grid gap-2">
@@ -169,15 +169,15 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
       </section>
 
       <section className="grid gap-3">
-        <h2 className="text-lg font-semibold">Line items</h2>
+        <h2 className="text-xl font-bold">Line items</h2>
         <ol className="grid gap-3">
           {draft.items.map((item, index) => {
             const base = `items.${index}`
-            return <li key={item.key} className="grid gap-3 rounded-2xl border p-4">
+            return <li key={item.key} className="grid gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
               <div className="grid gap-2">
                 <label htmlFor={`${item.key}-description`} className="text-sm font-medium">Item {index + 1}</label>
                 <Input id={`${item.key}-description`} value={item.description} placeholder="Description"
-                  onChange={(e) => setItem(item.key, { description: e.target.value })} maxLength={300} className="h-12"
+                  onChange={(e) => setItem(item.key, { description: e.target.value })} maxLength={300} className="h-12 rounded-xl bg-card px-3.5"
                   {...invalid(`${base}.description`)} />
                 {fieldError(`${base}.description`)}
               </div>
@@ -185,12 +185,12 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
                 <div className="grid gap-2">
                   <label htmlFor={`${item.key}-quantity`} className="text-sm font-medium">Qty</label>
                   <Input id={`${item.key}-quantity`} inputMode="decimal" value={item.quantity}
-                    onChange={(e) => setItem(item.key, { quantity: e.target.value })} className="h-12" {...invalid(`${base}.quantity`)} />
+                    onChange={(e) => setItem(item.key, { quantity: e.target.value })} className="h-12 rounded-xl bg-card px-3.5" {...invalid(`${base}.quantity`)} />
                 </div>
                 <div className="grid gap-2">
                   <label htmlFor={`${item.key}-price`} className="text-sm font-medium">Unit price ($)</label>
                   <Input id={`${item.key}-price`} inputMode="decimal" value={item.unit_price} placeholder="0.00"
-                    onChange={(e) => setItem(item.key, { unit_price: e.target.value })} className="h-12" {...invalid(`${base}.unit_price`)} />
+                    onChange={(e) => setItem(item.key, { unit_price: e.target.value })} className="h-12 rounded-xl bg-card px-3.5" {...invalid(`${base}.unit_price`)} />
                 </div>
                 <Button type="button" variant="ghost" size="icon" className="size-12" aria-label={`Remove item ${index + 1}`}
                   disabled={draft.items.length === 1}
@@ -208,32 +208,32 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
           })}
         </ol>
         {fieldError("items")}
-        <Button type="button" variant="outline" className="h-12" onClick={() => set("items", [...draft.items, newItem()])}>
+        <Button type="button" variant="outline" className="h-12 rounded-xl bg-card px-3.5" onClick={() => set("items", [...draft.items, newItem()])}>
           <Plus aria-hidden="true" />Add line item
         </Button>
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-lg font-semibold">Totals</h2>
+        <h2 className="text-xl font-bold">Totals</h2>
         <div className="grid grid-cols-2 gap-4">
           <div className="grid gap-2">
             <label htmlFor="tax_rate" className="text-sm font-medium">Tax rate (%)</label>
             <Input id="tax_rate" inputMode="decimal" value={draft.tax_rate} onChange={(e) => set("tax_rate", e.target.value)}
-              className="h-12" {...invalid("tax_rate")} />
+              className="h-12 rounded-xl bg-card px-3.5" {...invalid("tax_rate")} />
             {fieldError("tax_rate")}
           </div>
           <div className="grid gap-2">
             <label htmlFor="deposit_percent" className="text-sm font-medium">Deposit (%)</label>
             <Input id="deposit_percent" inputMode="decimal" value={draft.deposit_percent}
-              onChange={(e) => set("deposit_percent", e.target.value)} className="h-12" {...invalid("deposit_percent")} />
+              onChange={(e) => set("deposit_percent", e.target.value)} className="h-12 rounded-xl bg-card px-3.5" {...invalid("deposit_percent")} />
             {fieldError("deposit_percent")}
           </div>
         </div>
-        <dl className="grid gap-2 rounded-2xl bg-muted/60 p-4 text-sm tabular-nums">
+        <dl className="grid gap-2 rounded-2xl bg-card p-4 text-sm tabular-nums ring-1 ring-border">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatMoney(totals.subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Tax</dt><dd>{formatMoney(totals.tax_amount)}</dd></div>
-          <div className="flex justify-between border-t pt-2 text-base font-semibold"><dt>Total</dt><dd>{formatMoney(totals.total)}</dd></div>
-          <div className="flex justify-between"><dt>Deposit due</dt><dd>{formatMoney(totals.deposit_amount)}</dd></div>
+          <div className="flex items-baseline justify-between border-t pt-2 font-bold"><dt>Total</dt><dd className="display text-2xl">{formatMoney(totals.total)}</dd></div>
+          <div className="flex justify-between rounded-lg bg-hivis/30 px-3 py-2 font-semibold dark:bg-hivis/15"><dt>Deposit due</dt><dd>{formatMoney(totals.deposit_amount)}</dd></div>
         </dl>
         <p className="text-sm text-muted-foreground">
           Client link: <span className="break-all text-foreground select-all">{publicUrl}</span>
@@ -245,7 +245,7 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
       <div className="mx-auto grid max-w-2xl gap-3 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8">
         <div className="flex min-h-10 items-center justify-between gap-3">
           <p className="text-sm">
-            <span className="font-semibold tabular-nums">{formatMoney(totals.total)}</span>
+            <span className="wide font-bold tabular-nums">{formatMoney(totals.total)}</span>
             <span className="text-muted-foreground"> · {formatMoney(totals.deposit_amount)} deposit</span>
           </p>
           {dirty
@@ -255,10 +255,10 @@ export function QuoteEditor({ quoteId, initialStatus, signed, createdAt, busines
             : !locked && <span className="text-sm text-muted-foreground">All changes saved</span>}
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Button type="button" variant="outline" className="h-12 text-base" onClick={copyLink}>
+          <Button type="button" variant="outline" className="h-12 rounded-xl text-base font-bold" onClick={copyLink}>
             <Copy aria-hidden="true" />Copy Link
           </Button>
-          <Button type="button" className="h-12 text-base" onClick={sendSms} disabled={pending}>
+          <Button type="button" variant="hivis" className="h-12 rounded-xl text-base" onClick={sendSms} disabled={pending}>
             <MessageSquareText aria-hidden="true" />Send via SMS
           </Button>
         </div>
