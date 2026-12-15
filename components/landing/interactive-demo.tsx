@@ -1,6 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react"
 import { Mic, RotateCcw } from "lucide-react"
 import { cn } from "cn"
 
@@ -109,10 +115,11 @@ const PRESETS: Preset[] = [
 
 const wholeDollars = (value: number) => formatMoney(value).replace(/\.00$/, "")
 
-type Phase = "recording" | "building" | "ready" | "approved"
+// "idle" holds a blank slip until the demo scrolls into view and plays once.
+type Phase = "idle" | "recording" | "building" | "ready" | "approved"
 
 const TYPE_STEP_MS = 26
-const BUILD_MS = 850
+const BUILD_MS = 650
 const BARS = [
   10, 22, 14, 30, 18, 36, 12, 26, 20, 32, 11, 24, 16, 34, 13, 21, 9, 28, 17, 12,
   25, 15,
@@ -126,6 +133,8 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
   const [run, setRun] = useState(0)
   const [hasInk, setHasInk] = useState(false)
   const padRef = useRef<SignaturePadHandle>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const started = useRef(false)
 
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0]
   const totals = calculateTotals(
@@ -134,7 +143,29 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
     preset.depositPercent
   )
   const busy = phase === "recording" || phase === "building"
-  const showEstimate = !busy
+  const locked = busy || phase === "idle"
+  const showEstimate = !locked
+
+  // Server render shows the finished quote. With motion allowed, blank it on
+  // mount and play the first job once when the demo scrolls into view.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (started.current) return
+    setPhase("idle")
+    setTyped(0)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        if (!started.current) play(PRESETS[0].id)
+      },
+      { threshold: 0.35 }
+    )
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [])
 
   // Simulated transcription, then a short "building" beat.
   useEffect(() => {
@@ -163,6 +194,7 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
+    started.current = true
     setPresetId(id)
     setHasInk(false)
     setRun((r) => r + 1)
@@ -171,7 +203,10 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
   }
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-16 xl:grid-cols-[minmax(0,1fr)_24rem]">
+    <div
+      ref={rootRef}
+      className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-16 xl:grid-cols-[minmax(0,1fr)_24rem]"
+    >
       {/* Jobs + the voice note */}
       <div className="flex flex-col gap-10">
         {intro}
@@ -193,7 +228,7 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
                   "relative z-10 flex min-h-16 items-center justify-between gap-4 rounded-2xl px-5 py-3 text-left transition-[color,background-color] duration-300 outline-none focus-visible:ring-3 focus-visible:ring-(--hivis)/60",
                   active
                     ? "bg-transparent text-(--ink)"
-                    : "bg-white/[0.06] hover:bg-white/10"
+                    : "lift bg-white/[0.06] hover:bg-white/10"
                 )}
               >
                 <span className="min-w-0">
@@ -307,20 +342,17 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
               <p className="min-w-0 truncate font-bold">{preset.business}</p>
             </div>
 
-            <div className="relative mt-3 rounded-2xl bg-white shadow-[0_1px_0_var(--line),0_8px_24px_-16px_rgb(19_35_58/0.35)]">
-              <div className="grid p-3.5" aria-live="polite" aria-busy={busy}>
+            <div className="work-slip relative mt-3 rounded-b-md border-t-4 border-(--hivis) shadow-[0_1px_0_var(--line),0_8px_24px_-16px_rgb(19_35_58/0.35)]">
+              <div className="grid p-3.5" aria-live="polite" aria-busy={locked}>
                 {PRESETS.map((p) => {
                   const visible = showEstimate && p.id === preset.id
                   return (
                     <div
                       key={visible ? `${p.id}-${run}` : p.id}
                       aria-hidden={!visible}
-                      className={cn(
-                        "[grid-area:1/1]",
-                        visible ? "ticket-in" : "invisible"
-                      )}
+                      className={cn("[grid-area:1/1]", !visible && "invisible")}
                     >
-                      <EstimateBody preset={p} />
+                      <EstimateBody preset={p} animate={visible && run > 0} />
                     </div>
                   )
                 })}
@@ -345,7 +377,7 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
                   aria-hidden={phase === "approved"}
                   className={cn(
                     "transition-opacity [grid-area:1/1]",
-                    busy && "pointer-events-none opacity-40",
+                    locked && "pointer-events-none opacity-40",
                     phase === "approved" && "invisible"
                   )}
                 >
@@ -369,12 +401,12 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
                     key={run}
                     ref={padRef}
                     onInkChange={setHasInk}
-                    disabled={busy}
+                    disabled={locked}
                     className="h-24"
                   />
                   <button
                     type="button"
-                    disabled={busy || !hasInk}
+                    disabled={locked || !hasInk}
                     onClick={() => setPhase("approved")}
                     className="mt-2.5 inline-flex h-12 w-full items-center justify-center rounded-xl bg-(--ink) px-4 text-[0.95rem] font-bold text-white outline-none focus-visible:ring-3 focus-visible:ring-(--ink)/30 disabled:opacity-35"
                   >
@@ -430,23 +462,42 @@ export function InteractiveDemo({ intro }: { intro?: ReactNode }) {
   )
 }
 
-function EstimateBody({ preset }: { preset: Preset }) {
+const ITEM_STAGGER_MS = 130
+
+// Rows print one at a time on a fresh run; `--d` holds each row's delay.
+function EstimateBody({
+  preset,
+  animate,
+}: {
+  preset: Preset
+  animate: boolean
+}) {
   const totals = calculateTotals(
     preset.items,
     preset.taxRate,
     preset.depositPercent
   )
+  const itemsEnd = 160 + preset.items.length * ITEM_STAGGER_MS
+  const row = (ms: number, className?: string) => ({
+    className: cn(animate && "slip-row", className),
+    style: animate ? ({ "--d": `${ms}ms` } as CSSProperties) : undefined,
+  })
   return (
     <>
-      <p className="text-xs text-(--steel)">Estimate for {preset.client}</p>
-      <p className="mt-1 text-lg leading-snug font-bold tracking-tight">
-        {preset.jobTitle}
-      </p>
-      <ul className="mt-3 divide-y divide-(--line) border-y border-(--line) text-sm">
-        {preset.items.map((item) => (
+      <div {...row(0)}>
+        <p className="text-xs text-(--steel)">Estimate for {preset.client}</p>
+        <p className="mt-1 text-lg leading-snug font-bold tracking-tight">
+          {preset.jobTitle}
+        </p>
+      </div>
+      <ul className="mt-3 divide-y divide-(--line) border-y-2 border-(--ink) text-sm">
+        {preset.items.map((item, i) => (
           <li
             key={item.description}
-            className="flex justify-between gap-3 py-2.5"
+            {...row(
+              160 + i * ITEM_STAGGER_MS,
+              "flex justify-between gap-3 py-2.5"
+            )}
           >
             <div className="min-w-0">
               <p className="font-medium">{item.description}</p>
@@ -463,19 +514,26 @@ function EstimateBody({ preset }: { preset: Preset }) {
         ))}
       </ul>
       <dl className="mt-3 grid gap-1.5 text-sm tabular-nums">
-        <div className="flex justify-between text-(--steel)">
+        <div {...row(itemsEnd, "flex justify-between text-(--steel)")}>
           <dt>Subtotal</dt>
           <dd>{formatMoney(totals.subtotal)}</dd>
         </div>
-        <div className="flex justify-between text-(--steel)">
+        <div {...row(itemsEnd + 60, "flex justify-between text-(--steel)")}>
           <dt>Tax ({preset.taxRate}%)</dt>
           <dd>{formatMoney(totals.tax_amount)}</dd>
         </div>
-        <div className="flex items-baseline justify-between pt-1">
+        <div
+          {...row(itemsEnd + 200, "flex items-baseline justify-between pt-1")}
+        >
           <dt className="font-bold">Total</dt>
           <dd className="display text-2xl">{formatMoney(totals.total)}</dd>
         </div>
-        <div className="mt-1 flex justify-between rounded-lg bg-(--hivis)/30 px-3 py-2 font-semibold">
+        <div
+          {...row(
+            itemsEnd + 380,
+            "mt-1 flex justify-between rounded-sm bg-(--hivis)/30 px-3 py-2 font-semibold"
+          )}
+        >
           <dt>Deposit due ({preset.depositPercent}%)</dt>
           <dd>{formatMoney(totals.deposit_amount)}</dd>
         </div>
