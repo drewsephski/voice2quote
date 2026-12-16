@@ -73,8 +73,8 @@ function Hero() {
           className="hero-in mt-7 max-w-xl text-lg leading-relaxed text-pretty text-(--steel) sm:mt-9 sm:text-xl"
           style={enter(360)}
         >
-          Built for solo tradespeople. Speak the job from your truck, text a clean estimate link in one tap, and
-          get paid before you roll out.
+          Voice-to-Quote turns spoken or typed job notes into itemized estimates for solo tradespeople.
+          Review the draft, text your customer the link, and let them sign in their browser.
         </p>
         <div
           className="hero-in mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-6"
@@ -121,8 +121,8 @@ function DemoSection() {
 }
 
 const COMPARISON: { label: string; us: string; them: string }[] = [
-  { label: "Cost", us: "$0 to start, $29/mo for Pro", them: "$50–$80/mo, often per user" },
-  { label: "Writing a quote", us: "About 30 seconds, by voice", them: "15 minutes typing into forms" },
+  { label: "Cost", us: "Free for 3 quotes per month", them: "Pricing varies by vendor and team size" },
+  { label: "Writing a quote", us: "Draft an itemized estimate by voice", them: "Estimate tools vary by vendor" },
   { label: "Made for", us: "One pro and a truck", them: "Crews, dispatchers, office staff" },
   { label: "Getting paid", us: "Deposits straight to your bank via Stripe", them: "Payment add-ons to set up" },
   { label: "Your client", us: "Opens a text link. Nothing to install.", them: "Portals, logins, PDF attachments" },
@@ -242,16 +242,11 @@ const PLANS = [
   {
     name: "Solo Pro",
     price: "$29",
-    note: "For pros quoting every week.",
-    cta: "Start Free, Upgrade Anytime",
+    note: "Self-serve upgrades aren’t available yet.",
+    cta: "Start with Free",
     pro: true,
-    lead: "Everything in Free, plus",
-    features: [
-      "Unlimited quotes",
-      "Your business logo on every estimate",
-      "Online deposit collection via Stripe",
-      "Automatic reminder when a quote sits unviewed for 48 hours",
-    ],
+    lead: "Includes",
+    features: ["Unlimited quotes"],
   },
 ]
 
@@ -265,7 +260,7 @@ function Pricing() {
             Pay when it pays for itself.
           </h2>
           <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-pretty text-(--steel)">
-            Free covers your next few jobs. Pro is for when quoting is every week.
+            Start with three free quotes per calendar month.
           </p>
         </div>
 
@@ -285,11 +280,6 @@ function Pricing() {
                 <h3 id={`plan-${plan.pro ? "pro" : "free"}`} className="text-xl font-bold">
                   {plan.name}
                 </h3>
-                {plan.pro && (
-                  <span className={cn(kicker, "rounded-full bg-white/12 px-2.5 py-1")}>
-                    Recommended
-                  </span>
-                )}
               </div>
               <p className="mt-1.5 text-(--steel)">{plan.note}</p>
 
@@ -335,7 +325,7 @@ function Pricing() {
           ))}
         </div>
 
-        <p className="mt-8 text-sm text-(--steel)">No credit card to start. Cancel anytime.</p>
+        <p className="mt-8 text-sm text-(--steel)">No credit card to start.</p>
       </div>
     </section>
   )

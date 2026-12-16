@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { FlowStack } from "@/components/landing/flow-stack"
@@ -5,7 +6,10 @@ import { Brand } from "@/components/workspace/brand"
 import { createClient } from "@/lib/supabase/server"
 import { LoginForm } from "./login-form"
 
-export const metadata = {title: "Sign in · Voice-to-Quote"}
+export const metadata: Metadata = {
+  title: "Sign in · Voice-to-Quote",
+  robots: { index: false, follow: true },
+}
 
 export default async function Login({ searchParams }: PageProps<"/login">) {
   const supabase = await createClient()

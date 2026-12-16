@@ -27,7 +27,7 @@ const ITEMS: Item[] = [
     id: "deposit",
     question: "How does the deposit reach me?",
     answer:
-      "Connect Stripe once in Settings. Your client pays by card on the quote page, the money lands in your own Stripe account, and Stripe pays it out to your bank. Deposit collection is part of Solo Pro.",
+      "If your Stripe account is connected and ready to accept deposits, your client can pay by card from the estimate page. The deposit goes to your Stripe account, and Stripe handles the payout to your bank.",
   },
   {
     id: "typing",
@@ -45,13 +45,13 @@ const ITEMS: Item[] = [
     id: "seen-it",
     question: "How do I know they’ve seen it?",
     answer:
-      "You get an email when your client opens the quote and another when they sign. On Solo Pro, a quote that sits unviewed for 48 hours gets an automatic reminder.",
+      "The dashboard shows when your client has viewed or approved the quote. Voice-to-Quote also sends email notifications when they open or sign it.",
   },
   {
     id: "free-limit",
     question: "What happens after my 3 free quotes?",
     answer:
-      "Your count resets at the start of each month. Need more before then? Upgrade to Solo Pro for unlimited quotes, and cancel anytime.",
+      "Your free quote count resets at the start of each calendar month in UTC. Self-serve upgrades aren’t available yet.",
   },
 ]
 

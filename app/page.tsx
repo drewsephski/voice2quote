@@ -2,21 +2,30 @@ import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 
 import { LandingPage } from "@/components/landing/landing-page"
+import { siteUrl } from "@/lib/site-url"
 import { createClient } from "@/lib/supabase/server"
 
-const title = "Voice-to-Quote — Voice Estimates & Deposits for Solo Tradespeople"
+const name = "Voice-to-Quote"
+const title = "Voice-to-Quote | Voice Estimating for Solo Contractors"
 const description =
-  "Speak the job for ten seconds, text your client a clean estimate link, and collect their signature and deposit before you roll out. Free for 3 quotes a month."
+  "Turn spoken or typed job notes into an itemized estimate. Review it, text the link from your phone, and let your client sign in their browser. Three free quotes a month."
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name,
+  url: siteUrl.href,
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  metadataBase: siteUrl,
   title: { absolute: title },
   description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Voice-to-Quote",
+    siteName: name,
     title,
     description,
     images: [{ url: "/og", width: 1200, height: 630, alt: "Voice-to-Quote: voice note to signed quote and paid deposit" }],
@@ -39,5 +48,13 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const { data } = await supabase.auth.getClaims()
   if (data?.claims.sub) redirect("/dashboard")
 
-  return <LandingPage />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }}
+      />
+      <LandingPage />
+    </>
+  )
 }

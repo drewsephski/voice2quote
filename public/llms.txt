@@ -1,0 +1,13 @@
+# Voice-to-Quote
+
+> Voice-to-Quote is a web app for solo tradespeople. It turns spoken or typed job notes into an editable, itemized estimate. Customers open a link in their browser to review and sign the estimate.
+
+The Free plan includes three new quotes per calendar month. The contractor reviews the draft before sharing it. Sharing by text opens their phone’s messaging app with the estimate link filled in.
+
+## Product
+
+- [Product overview](/): Who the app is for and what it does.
+- [Interactive demo](/#demo): Try a sample estimate without signing in.
+- [How it works](/#how-it-works): Record or type the job, review the estimate, and share it.
+- [Pricing](/#pricing): Free plan limits and upgrade availability.
+- [Frequently asked questions](/#faq): Editing, texting, customer signatures, and deposit setup.
